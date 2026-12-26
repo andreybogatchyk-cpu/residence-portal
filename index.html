@@ -570,7 +570,7 @@
 
     // Initial demo state
     const state = {
-      apiUrl: localStorage.getItem('rs_api_url') || '',
+      apiUrl: localStorage.getItem('rs_api_url') || 'https://script.google.com/macros/s/AKfycbxuIWvtw6kh3dFkfQZAMvryuyyjuFVtiHdcta0H_-_pCkQ9FUg9RX9JRPce7RRpm7cR/exec',
       trainingUrl: localStorage.getItem('rs_training_url') || '',
       googleClientId: localStorage.getItem('rs_google_client_id') || '866500720710-s2e8efd8anqfbs55183kb1u05f55nkgi.apps.googleusercontent.com',
       ownerEmail: localStorage.getItem('rs_owner_email') || 'andrey.bogatchyk@gmail.com',
@@ -1400,9 +1400,18 @@
       initLoginDropdown();
       initGoogleSignIn();
       fetchUserIp();
+
+      // Авто-відновлення збереженого входу
+      if (state.activeUserEmail) {
+        const savedUser = state.staff.find(s => (s.email || '').toLowerCase() === state.activeUserEmail.toLowerCase());
+        if (savedUser) {
+          loginAsStaff(savedUser);
+        }
+      }
+
       applyRolePermissions();
       if (state.apiUrl) loadFromApi();
-      switchTab('dispatcher');
+      switchTab(state.activeAnimatorId ? 'animator' : 'dispatcher');
     };
   </script>
 </body>
