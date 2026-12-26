@@ -75,10 +75,7 @@
       --input-bg: rgba(246, 243, 250, 0.92);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -106,13 +103,6 @@
         radial-gradient(circle at 12% 8%, rgba(107, 33, 168, 0.28), transparent 42%),
         radial-gradient(circle at 88% 12%, rgba(230, 0, 126, 0.22), transparent 40%),
         radial-gradient(circle at 75% 88%, rgba(245, 130, 32, 0.16), transparent 42%);
-    }
-
-    html[data-theme="light"] .vice-ambient {
-      background:
-        radial-gradient(circle at 12% 8%, rgba(107, 33, 168, 0.09), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(230, 0, 126, 0.08), transparent 40%),
-        radial-gradient(circle at 75% 88%, rgba(245, 130, 32, 0.08), transparent 42%);
     }
 
     .vice-hero-gradient {
@@ -194,14 +184,7 @@
       transform: translateY(-2px);
       box-shadow: 0 12px 32px rgba(217, 255, 67, 0.42);
     }
-    .cta-lime:active:not(:disabled) {
-      transform: translateY(0) scale(0.98);
-    }
-    .cta-lime:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
+    .cta-lime:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
     .cta-lime .cta-arrow {
       width: 30px;
       height: 30px;
@@ -213,23 +196,10 @@
       justify-content: center;
       font-size: 1rem;
       font-weight: 900;
-      transition: transform 0.2s ease;
       flex-shrink: 0;
     }
-    .cta-lime:hover:not(:disabled) .cta-arrow {
-      transform: translateX(3px);
-    }
-
-    .cta-lime-sm {
-      padding: 7px 7px 7px 16px;
-      font-size: 0.75rem;
-      gap: 8px;
-    }
-    .cta-lime-sm .cta-arrow {
-      width: 24px;
-      height: 24px;
-      font-size: 0.85rem;
-    }
+    .cta-lime-sm { padding: 7px 7px 7px 16px; font-size: 0.75rem; gap: 8px; }
+    .cta-lime-sm .cta-arrow { width: 24px; height: 24px; font-size: 0.85rem; }
 
     .btn-neon-outline {
       display: inline-flex;
@@ -246,15 +216,7 @@
       cursor: pointer;
       transition: all 0.18s ease;
     }
-    .btn-neon-outline:hover:not(:disabled) {
-      background: rgba(230, 0, 126, 0.25);
-      border-color: #F58220;
-      transform: translateY(-1px);
-    }
-    .btn-neon-outline:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .btn-neon-outline:hover:not(:disabled) { background: rgba(230, 0, 126, 0.25); border-color: #F58220; }
 
     .vice-input {
       width: 100%;
@@ -265,44 +227,13 @@
       padding: 10px 14px;
       font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .vice-input:focus {
-      border-color: #E6007E;
-      box-shadow: 0 0 0 3px rgba(230, 0, 126, 0.18);
-    }
-    .vice-input:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    @keyframes floatSparkle {
-      0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.65; }
-      50% { transform: translateY(-14px) rotate(16deg); opacity: 1; }
-    }
-    .sparkle-float {
-      animation: floatSparkle 4.8s ease-in-out infinite;
-    }
-    .sparkle-float-delayed {
-      animation: floatSparkle 6.2s ease-in-out 1.4s infinite;
-    }
-
-    .logo-neon-glow {
-      filter: drop-shadow(0 6px 24px rgba(230, 0, 126, 0.45)) drop-shadow(0 0 12px rgba(245, 130, 32, 0.35));
-    }
-
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #E6007E, #F58220);
-      border-radius: 9999px;
-    }
+    .vice-input:focus { border-color: #E6007E; box-shadow: 0 0 0 3px rgba(230, 0, 126, 0.18); }
 
     .mobile-tabbar {
       padding-bottom: max(10px, env(safe-area-inset-bottom));
       background: var(--bg-glass-strong);
       backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -322,27 +253,7 @@
     }
     .slot-btn:disabled { cursor: not-allowed; }
 
-    #vinnytsia-map {
-      height: 500px;
-      width: 100%;
-      border-radius: 20px;
-      z-index: 2;
-      background: #130921;
-    }
-
-    .card-watermark {
-      position: absolute;
-      right: 16px;
-      bottom: -8px;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 4.5rem;
-      line-height: 1;
-      text-transform: uppercase;
-      opacity: 0.045;
-      pointer-events: none;
-      user-select: none;
-    }
+    #vinnytsia-map { height: 500px; width: 100%; border-radius: 20px; z-index: 2; background: #130921; }
 
     #toast-root {
       position: fixed;
@@ -355,14 +266,7 @@
       max-width: 390px;
       pointer-events: none;
     }
-    .toast-item {
-      pointer-events: auto;
-      animation: toastIn 0.22s ease forwards;
-    }
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(-10px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    .toast-item { pointer-events: auto; }
   </style>
 </head>
 <body>
@@ -372,15 +276,6 @@
   <!-- 1. ЕКРАН ВХОДУ -->
   <div id="login-screen" class="relative z-10 min-h-screen px-4 py-6 md:px-8 md:py-10 max-w-7xl mx-auto flex flex-col gap-8">
     <section class="vice-hero-gradient rounded-[32px] p-6 md:p-10 lg:p-12 shadow-2xl border border-white/15">
-      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <span class="sparkle-float absolute top-6 left-[12%] text-2xl">✨</span>
-        <span class="sparkle-float-delayed absolute top-14 right-[15%] text-3xl">🎁</span>
-        <span class="sparkle-float absolute bottom-10 left-[22%] text-xl">🎉</span>
-        <span class="sparkle-float-delayed absolute bottom-8 right-[24%] text-2xl">✨</span>
-        <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-vice-sunset/30 blur-3xl"></div>
-        <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-vice-purple/40 blur-3xl"></div>
-      </div>
-
       <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 flex flex-col items-start gap-5">
           <div class="flex flex-wrap items-center gap-2">
@@ -391,16 +286,12 @@
               ● ГОТОВИЙ ДО ОФЛАЙН-РОБОТИ
             </span>
           </div>
-
-          <div id="hero-logo-slot" class="w-full max-w-md logo-neon-glow"></div>
-
+          <div id="hero-logo-slot" class="w-full max-w-md"></div>
           <h1 class="font-poster text-3xl sm:text-4xl lg:text-5xl text-white leading-[1.03] drop-shadow-lg">
-            ПОРТАЛ КОМАНДИ <br />
-            <span class="text-vice-lime">РЕЗИДЕНЦІЯ СВЯТА</span>
+            ПОРТАЛ КОМАНДИ <br /><span class="text-vice-lime">РЕЗИДЕНЦІЯ СВЯТА</span>
           </h1>
-
           <p class="text-white/90 text-sm sm:text-base max-w-xl leading-relaxed font-medium">
-            Єдиний центр управління виїздами по Вінниці та області: миттєвий офлайн-доступ до графіків для диспетчера, фіксація слотів аніматорів із таймером, пряма синхронізація з Google Calendar та автоматичне збереження Excel-бази (<code>.xlsx</code>) на Google Диск власника.
+            Єдиний центр управління виїздами по Вінниці та області: миттєвий офлайн-доступ до графіків для диспетчера, фіксація слотів аніматорів із таймером, Google Calendar та автоматичний Excel-звіт на Google Диску.
           </p>
         </div>
 
@@ -411,109 +302,23 @@
                 <span class="text-[11px] font-poster tracking-widest text-vice-sunset">GOOGLE IDENTITY SERVICES</span>
                 <h2 class="font-poster text-xl text-white mt-0.5">ВХІД У ПОРТАЛ</h2>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold">
-                OAUTH 2.0
-              </span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold">OAUTH 2.0</span>
             </div>
-
             <div id="gsi-button-wrapper" class="min-h-[48px] flex flex-col items-center justify-center rounded-2xl bg-white/5 border border-white/10 p-3">
               <div id="gsi-button-container"></div>
               <p id="gsi-status-hint" class="text-xs text-purple-200/80 text-center mt-1"></p>
             </div>
-
-            <div class="flex items-center gap-3">
-              <div class="h-px flex-1 bg-white/15"></div>
-              <span class="text-[11px] uppercase tracking-widest text-purple-200/60 font-bold">АБО ВХІД ВЛАСНИКА</span>
-              <div class="h-px flex-1 bg-white/15"></div>
-            </div>
-
             <button id="btn-owner-direct-login" type="button" class="cta-lime w-full justify-between">
               <span>Увійти як Керівник (Андрій)</span>
               <span class="cta-arrow">→</span>
             </button>
-
-            <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 text-xs text-purple-100/80 leading-relaxed">
-              <div class="font-bold text-vice-lime mb-1">🔐 Індивідуальна прив'язка акаунта</div>
-              Нові аніматори та стажери входять через власний Google-акаунт і проходять швидку прив'язку профілю (Ім'я, Телефон, Район Вінниці). У коді зафіксована виключно пошта власника <code class="text-white font-semibold">andrey.bogatchyk@gmail.com</code>.
-            </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section aria-label="Порівняння ролей порталу" class="flex flex-col gap-4">
-      <div class="flex flex-wrap items-end justify-between gap-2 px-1">
-        <div>
-          <span class="text-xs font-poster tracking-widest text-vice-magenta">РОЛЬОВА МОДЕЛЬ ДОСТУПУ</span>
-          <h2 class="font-poster text-2xl sm:text-3xl mt-0.5">ТРИ РІВНІ КЕРУВАННЯ АГЕНЦІЄЮ</h2>
-        </div>
-        <span class="px-3 py-1 rounded-full bg-vice-lime/15 border border-vice-lime/40 text-vice-lime text-xs font-bold">
-          PWA • ОФЛАЙН-КЕШ • GOOGLE DRIVE .XLSX • CALENDAR
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <article class="neon-card p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
-          <div class="card-watermark">BOSS</div>
-          <div class="flex flex-col gap-4 relative z-10">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-vice-lime text-vice-bg font-poster text-[11px]">ВЛАСНИК</span>
-              <span class="text-xs font-semibold text-[var(--text-muted)]">Повний контроль</span>
-            </div>
-            <div>
-              <h3 class="font-poster text-2xl tracking-tight text-vice-lime">КЕРІВНИК</h3>
-              <p class="text-xs text-[var(--text-muted)] mt-1">andrey.bogatchyk@gmail.com</p>
-            </div>
-            <ul class="flex flex-col gap-2.5 text-sm">
-              <li class="flex items-start gap-2.5"><span class="text-vice-lime font-black">✓</span><span>Окремі сторінки KPI, завантаженості та графіків кожного аніматора</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-vice-lime font-black">✓</span><span>Автоматичний і ручний експорт Excel (<code>.xlsx</code>) на приватний Google Диск</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-vice-lime font-black">✓</span><span>Налаштування API, керування ролями та ручне видалення профілів</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="neon-card p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
-          <div class="card-watermark">ADMIN</div>
-          <div class="flex flex-col gap-4 relative z-10">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-vice-sunset text-vice-bg font-poster text-[11px]">ОФЛАЙН-ДИСПЕТЧЕР</span>
-              <span class="text-xs font-semibold text-[var(--text-muted)]">Широкий дашборд</span>
-            </div>
-            <div>
-              <h3 class="font-poster text-2xl tracking-tight text-vice-amber">АДМІНІСТРАТОР</h3>
-              <p class="text-xs text-[var(--text-muted)] mt-1">Призначається керівником у таблиці Staff</p>
-            </div>
-            <ul class="flex flex-col gap-2.5 text-sm">
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-black">✓</span><span>Повний офлайн-перегляд поданих графіків і локальна черга змін</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-black">✓</span><span>Призначення пар аніматорів, транспорту, водія та часу збору</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-black">✓</span><span>Карта маршрутів Leaflet (Вінниця), Calendar та експорт Excel</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="neon-card p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
-          <div class="card-watermark">CREW</div>
-          <div class="flex flex-col gap-4 relative z-10">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-emerald-400 text-vice-bg font-poster text-[11px]">MOBILE PWA</span>
-              <span class="text-xs font-semibold text-[var(--text-muted)]">Смартфон-режим</span>
-            </div>
-            <div>
-              <h3 class="font-poster text-2xl tracking-tight text-emerald-400">АНІМАТОР</h3>
-              <p class="text-xs text-[var(--text-muted)] mt-1">Аніматор / Стажер • Google-вхід</p>
-            </div>
-            <ul class="flex flex-col gap-2.5 text-sm">
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-black">✓</span><span>Зручна мобільна сітка графіка на 7 або 14 днів (Ранок / День / Вечір)</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-black">✓</span><span>Точний вибір годин для кожного слота + фіксація з блокуванням</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-black">✓</span><span>Живий неоновий таймер зворотного відліку до наступної подачі</span></li>
-            </ul>
-          </div>
-        </article>
       </div>
     </section>
   </div>
 
-  <!-- 2. ОНБОРДИНГ НОВОГО СПІВРОБІТНИКА -->
+  <!-- 2. ОНБОРДИНГ -->
   <div id="onboarding-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="neon-card w-full max-w-lg p-6 md:p-8 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
@@ -521,46 +326,24 @@
         <button type="button" onclick="cancelOnboarding()" class="text-xs text-[var(--text-muted)] hover:text-white">Вийти ✕</button>
       </div>
       <h2 class="font-poster text-2xl mb-1">ПРИВ'ЯЗКА ПРОФІЛЮ АНІМАТОРА</h2>
-      <p class="text-xs text-[var(--text-secondary)] mb-5">
-        Твій Google-акаунт <strong id="onb-email-label" class="text-vice-lime"></strong> буде закріплено в приватній базі «Резиденції Свята».
-      </p>
+      <p class="text-xs text-[var(--text-secondary)] mb-5">Акаунт <strong id="onb-email-label" class="text-vice-lime"></strong> буде закріплено в базі «Резиденції Свята».</p>
       <form id="onboarding-form" class="flex flex-col gap-4">
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">Ім'я та прізвище *</label>
-          <input id="onb-name" type="text" required class="vice-input" placeholder="Наприклад: Олександр Коваль" />
+        <input id="onb-name" type="text" required class="vice-input" placeholder="Ім'я та прізвище *" />
+        <input id="onb-phone" type="tel" required class="vice-input" placeholder="Телефон +380..." />
+        <div class="grid grid-cols-2 gap-3">
+          <select id="onb-district" class="vice-input">
+            <option value="Вишенька">Вишенька</option>
+            <option value="Поділля">Поділля</option>
+            <option value="Центр (Скалецького)">Центр (Скалецького)</option>
+            <option value="Слов'янка">Слов'янка</option>
+            <option value="Замостя">Замостя</option>
+          </select>
+          <select id="onb-role" class="vice-input">
+            <option value="Аніматор">Аніматор</option>
+            <option value="Стажер">Стажер</option>
+          </select>
         </div>
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">Номер телефону *</label>
-          <input id="onb-phone" type="tel" required class="vice-input" placeholder="+380 (XX) XXX-XX-XX" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">Район Вінниці *</label>
-            <select id="onb-district" class="vice-input">
-              <option value="Вишенька">Вишенька</option>
-              <option value="Поділля">Поділля</option>
-              <option value="Центр (Скалецького)">Центр (Скалецького)</option>
-              <option value="Слов'янка">Слов'янка</option>
-              <option value="Замостя">Замостя</option>
-              <option value="Академічний">Академічний</option>
-              <option value="Старе місто">Старе місто</option>
-              <option value="Тяжилів">Тяжилів</option>
-              <option value="Пирогово / Сабарів">Пирогово / Сабарів</option>
-              <option value="Передмістя Вінниці">Передмістя Вінниці</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">Статус у команді</label>
-            <select id="onb-role" class="vice-input">
-              <option value="Аніматор">Аніматор</option>
-              <option value="Стажер">Стажер</option>
-            </select>
-          </div>
-        </div>
-        <button type="submit" class="cta-lime w-full justify-between mt-2">
-          <span>Завершити прив'язку та увійти</span>
-          <span class="cta-arrow">→</span>
-        </button>
+        <button type="submit" class="cta-lime w-full justify-between"><span>Завершити та увійти</span><span class="cta-arrow">→</span></button>
       </form>
     </div>
   </div>
@@ -577,12 +360,7 @@
               <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-vice-magenta/20 border border-vice-magenta/40 text-[10px] font-poster text-pink-300">ВІННИЦЯ</span>
             </div>
             <div class="flex items-center gap-2 mt-0.5 flex-wrap">
-              <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-vice-lime/15 text-vice-lime border border-vice-lime/35">
-                ● Онлайн • готово
-              </span>
-              <button id="queue-flush-btn" type="button" onclick="flushOfflineQueue()" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-vice-sunset/20 text-vice-amber border border-vice-sunset/50 hover:bg-vice-sunset/35">
-                ⏳ Черга: 0
-              </button>
+              <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-vice-lime/15 text-vice-lime border border-vice-lime/35">● Онлайн • готово</span>
             </div>
           </div>
         </div>
@@ -594,64 +372,32 @@
             <button type="button" data-viewas="Адміністратор" onclick="setOwnerViewAs('Адміністратор')" class="viewas-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition">Адмін</button>
             <button type="button" data-viewas="Аніматор" onclick="setOwnerViewAs('Аніматор')" class="viewas-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition">Аніматор</button>
           </div>
-          <button id="btn-manual-refresh" type="button" onclick="syncAllData(true)" title="Оновити дані з Google Таблиці" class="w-9 h-9 rounded-full border border-[var(--border-subtle)] bg-white/5 hover:border-vice-lime flex items-center justify-center text-sm transition">
-            🔄
-          </button>
-          <button id="btn-theme-toggle" type="button" onclick="toggleTheme()" title="Перемкнути тему" class="w-9 h-9 rounded-full border border-[var(--border-subtle)] bg-white/5 hover:border-vice-sunset flex items-center justify-center text-sm transition">
-            ☀️
-          </button>
+          <button type="button" onclick="syncAllData(true)" title="Оновити дані" class="w-9 h-9 rounded-full border border-[var(--border-subtle)] bg-white/5 hover:border-vice-lime flex items-center justify-center text-sm">🔄</button>
+          <button type="button" onclick="toggleTheme()" title="Тема" class="w-9 h-9 rounded-full border border-[var(--border-subtle)] bg-white/5 hover:border-vice-sunset flex items-center justify-center text-sm">☀️</button>
           <div class="flex items-center gap-2 pl-2 pr-1.5 py-1 rounded-full bg-white/5 border border-[var(--border-subtle)]">
             <div class="hidden sm:block text-right leading-tight pr-1">
               <div id="topbar-user-name" class="text-xs font-bold truncate max-w-[130px]">Андрій</div>
               <div id="topbar-user-role" class="text-[10px] font-poster text-vice-lime">КЕРІВНИК</div>
             </div>
-            <button type="button" onclick="logoutUser()" title="Вийти" class="px-2.5 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 text-xs font-bold transition">
-              Вихід
-            </button>
+            <button type="button" onclick="logoutUser()" class="px-2.5 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 text-xs font-bold">Вихід</button>
           </div>
         </div>
       </div>
-
-      <nav id="desktop-nav" class="hidden md:flex max-w-[1480px] mx-auto px-6 pb-2.5 gap-2 overflow-x-auto" aria-label="Головна навігація"></nav>
+      <nav id="desktop-nav" class="hidden md:flex max-w-[1480px] mx-auto px-6 pb-2.5 gap-2 overflow-x-auto"></nav>
     </header>
 
-    <div id="demo-mode-banner" class="hidden max-w-[1480px] w-full mx-auto px-4 sm:px-6 pt-3">
-      <div class="rounded-2xl bg-gradient-to-r from-vice-purple/35 via-vice-magenta/25 to-vice-sunset/25 border border-vice-sunset/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded-full bg-vice-lime text-vice-bg font-poster text-[10px]">ЛОКАЛЬНИЙ КЕШ</span>
-          <span>Google Apps Script URL ще не підключено — усі зміни зберігаються локально.</span>
-        </div>
-        <button id="btn-goto-settings-banner" type="button" onclick="switchTab('settings')" class="font-bold text-vice-lime underline hover:text-white">
-          Налаштувати підключення →
-        </button>
-      </div>
-    </div>
-
     <main id="main-content" class="flex-1 max-w-[1480px] w-full mx-auto px-3 sm:px-6 py-5"></main>
-
-    <nav id="mobile-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 mobile-tabbar px-2 pt-2 flex items-center justify-around gap-1" aria-label="Мобільна навігація"></nav>
+    <nav id="mobile-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 mobile-tabbar px-2 pt-2 flex items-center justify-around gap-1"></nav>
   </div>
 
-  <!-- 4. МОДАЛЬНІ ВІКНА -->
+  <!-- МОДАЛЬНІ ВІКНА -->
   <div id="lock-confirm-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="neon-card w-full max-w-md p-6 shadow-2xl">
-      <div class="flex items-center gap-3 mb-3">
-        <div class="w-11 h-11 rounded-2xl bg-vice-lime/20 border border-vice-lime/50 flex items-center justify-center text-2xl">🔒</div>
-        <div>
-          <span class="text-[10px] font-poster text-vice-lime tracking-wider">ПІДТВЕРДЖЕННЯ ПОДАЧІ</span>
-          <h3 class="font-poster text-lg">ЗАФІКСУВАТИ ГРАФІК?</h3>
-        </div>
-      </div>
-      <p id="lock-confirm-summary" class="text-sm text-[var(--text-secondary)] leading-relaxed mb-4"></p>
-      <div class="rounded-2xl bg-rose-500/10 border border-rose-500/35 p-3 text-xs text-rose-200 mb-5">
-        <strong>Увага:</strong> після підтвердження графік стане <strong>незмінним (read-only)</strong>.
-      </div>
-      <div class="flex items-center justify-end gap-3">
-        <button type="button" onclick="closeModal('lock-confirm-modal')" class="btn-neon-outline">Перевірити ще раз</button>
-        <button type="button" onclick="confirmAndLockSchedule()" class="cta-lime cta-lime-sm">
-          <span>Підтвердити фіксацію</span>
-          <span class="cta-arrow">→</span>
-        </button>
+      <h3 class="font-poster text-lg mb-2">🔒 ЗАФІКСУВАТИ ГРАФІК?</h3>
+      <p id="lock-confirm-summary" class="text-sm text-[var(--text-secondary)] mb-5"></p>
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="closeModal('lock-confirm-modal')" class="btn-neon-outline">Скасувати</button>
+        <button type="button" onclick="confirmAndLockSchedule()" class="cta-lime cta-lime-sm"><span>Підтвердити</span><span class="cta-arrow">→</span></button>
       </div>
     </div>
   </div>
@@ -660,154 +406,44 @@
     <div class="neon-card w-full max-w-2xl p-6 shadow-2xl my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-vice-sunset/20 border border-vice-sunset/50 text-vice-amber font-poster text-[10px]">
-            РУЧНЕ КЕРУВАННЯ ГРАФІКОМ
-          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-vice-sunset/20 text-vice-amber font-poster text-[10px]">РУЧНЕ КЕРУВАННЯ ГРАФІКОМ</span>
           <h3 id="adm-sched-title" class="font-poster text-xl mt-1">Редагування слотів</h3>
           <p id="adm-sched-subtitle" class="text-xs text-[var(--text-muted)]"></p>
         </div>
-        <button type="button" onclick="closeModal('admin-schedule-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">✕</button>
+        <button type="button" onclick="closeModal('admin-schedule-modal')" class="w-9 h-9 rounded-full bg-white/10">✕</button>
       </div>
-      <div id="adm-sched-body" class="flex flex-col gap-4"></div>
+      <div id="adm-sched-body" class="flex flex-col gap-3"></div>
       <div class="mt-4">
-        <label class="block text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">Причина зміни *</label>
+        <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Причина зміни *</label>
         <input id="adm-sched-reason" type="text" class="vice-input" placeholder="Наприклад: Форс-мажор, погоджено телефоном" />
       </div>
       <div class="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-[var(--border-subtle)]">
-        <button id="btn-adm-unlock-all" type="button" onclick="adminUnlockEntireSchedule()" class="btn-neon-outline border-amber-400/60 text-amber-300">
-          🔓 Розблокувати весь період
-        </button>
-        <div class="flex items-center gap-2 ml-auto">
+        <button type="button" onclick="adminUnlockEntireSchedule()" class="btn-neon-outline border-amber-400/60 text-amber-300">🔓 Розблокувати весь період</button>
+        <div class="flex gap-2 ml-auto">
           <button type="button" onclick="closeModal('admin-schedule-modal')" class="btn-neon-outline">Скасувати</button>
-          <button type="button" onclick="saveAdminScheduleEdit()" class="cta-lime cta-lime-sm">
-            <span>Зберегти правки</span>
-            <span class="cta-arrow">→</span>
-          </button>
+          <button type="button" onclick="saveAdminScheduleEdit()" class="cta-lime cta-lime-sm"><span>Зберегти правки</span><span class="cta-arrow">→</span></button>
         </div>
       </div>
     </div>
   </div>
 
   <div id="order-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="neon-card w-full max-w-3xl p-6 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+    <div class="neon-card w-full max-w-2xl p-6 shadow-2xl my-auto">
       <div class="flex items-start justify-between gap-3 mb-4">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-vice-lime text-vice-bg font-poster text-[10px]">ДИСПЕТЧЕРИЗАЦІЯ ЗАМОВЛЕННЯ</span>
-          <h3 id="order-modal-title" class="font-poster text-xl mt-1">Нове замовлення</h3>
-        </div>
-        <button type="button" onclick="closeModal('order-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">✕</button>
+        <h3 class="font-poster text-xl">НОВЕ ЗАМОВЛЕННЯ</h3>
+        <button type="button" onclick="closeModal('order-modal')" class="w-9 h-9 rounded-full bg-white/10">✕</button>
       </div>
-      <form id="order-form" class="flex flex-col gap-4">
-        <input type="hidden" id="ord-id" />
+      <form id="order-form" class="flex flex-col gap-3">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Дата *</label>
-            <input id="ord-date" type="date" required class="vice-input" onchange="refreshOrderPairCandidates()" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Час початку *</label>
-            <input id="ord-start" type="time" required class="vice-input" value="13:00" onchange="refreshOrderPairCandidates(); updateSuggestedCallTime()" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Тривалість (хв)</label>
-            <input id="ord-duration" type="number" min="30" step="15" class="vice-input" value="90" />
-          </div>
+          <input id="ord-date" type="date" required class="vice-input" />
+          <input id="ord-start" type="time" required class="vice-input" value="14:00" />
+          <select id="ord-type" class="vice-input"><option value="Місто">Місто</option><option value="Замісто">Замісто</option></select>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Програма / Шоу *</label>
-            <input id="ord-program" type="text" required class="vice-input" placeholder="Напр.: Неонова вечірка + Паперове шоу" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Швидкий вибір локації Вінниці</label>
-            <select id="ord-preset-loc" class="vice-input" onchange="applyLocationPreset(this.value)">
-              <option value="">— Обрати популярну локацію —</option>
-              <option value="megamall">ТРЦ Мегамолл (вул. 600-річчя, 17Е) • Місто</option>
-              <option value="podillia">Ресторан на Поділлі (вул. Зодчих, 18) • Місто</option>
-              <option value="park">Центральний парк ім. Леонтовича • Місто</option>
-              <option value="sky">ТРЦ Sky Park (вул. Миколи Оводова, 51) • Місто</option>
-              <option value="gosteviya">Комплекс «Гостевія» (с. Стрижавка) • Замісто</option>
-              <option value="butter">База «Батерфляй» (с. Садове) • Замісто</option>
-              <option value="zarvantsi">Ресторан «Апрель» (с. Зарванці) • Замісто</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <div class="sm:col-span-6">
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Адреса локації *</label>
-            <input id="ord-address" type="text" required class="vice-input" placeholder="Вулиця, заклад, населений пункт" />
-          </div>
-          <div class="sm:col-span-3">
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Тип виїзду</label>
-            <select id="ord-type" class="vice-input" onchange="updateSuggestedCallTime()">
-              <option value="Місто">🏙 Місто</option>
-              <option value="Замісто">🚗 Замісто</option>
-            </select>
-          </div>
-          <div class="sm:col-span-3">
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Дорога (хв)</label>
-            <input id="ord-drive" type="number" min="5" step="5" class="vice-input" value="20" onchange="updateSuggestedCallTime()" />
-          </div>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div>
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Широта (lat)</label>
-            <input id="ord-lat" type="number" step="0.0001" class="vice-input" value="49.2348" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Довгота (lng)</label>
-            <input id="ord-lng" type="number" step="0.0001" class="vice-input" value="28.4562" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Транспорт</label>
-            <select id="ord-transport" class="vice-input">
-              <option value="Авто агенції (Renault Trafic)">🚐 Авто агенції (Renault Trafic)</option>
-              <option value="Авто агенції (Volkswagen Caddy)">🚐 Авто агенції (VW Caddy)</option>
-              <option value="Таксі (Bolt / Uklon)">🚕 Таксі (Bolt / Uklon)</option>
-              <option value="Власне авто аніматора">🚗 Власне авто аніматора</option>
-              <option value="Пішки / Міський транспорт">🚶 Пішки / Міський</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Водій</label>
-            <input id="ord-driver" type="text" class="vice-input" placeholder="Ім'я водія" />
-          </div>
-        </div>
-        <div class="rounded-2xl bg-white/5 border border-[var(--border-subtle)] p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <div>
-              <div class="text-xs font-poster text-vice-lime">ПРИЗНАЧЕННЯ ПАРИ АНІМАТОРІВ</div>
-              <div id="ord-slot-hint" class="text-[11px] text-[var(--text-muted)]">Перевірка доступності за графіком...</div>
-            </div>
-          </div>
-          <div id="ord-pair-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1"></div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-          <div>
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Час збору</label>
-            <input id="ord-calltime" type="time" class="vice-input" />
-            <div id="ord-suggested-call" class="text-[11px] text-vice-lime mt-1"></div>
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Примітки</label>
-            <input id="ord-note" type="text" class="vice-input" placeholder="Реквізит, костюми, іменинник" />
-          </div>
-        </div>
-        <label class="inline-flex items-center gap-2.5 text-xs font-semibold cursor-pointer select-none">
-          <input id="ord-sync-cal" type="checkbox" checked class="w-4 h-4 accent-[#D9FF43]" />
-          <span>Синхронізувати з Google Calendar + оновити Excel на Диску</span>
-        </label>
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border-subtle)]">
-          <button id="btn-delete-order" type="button" onclick="deleteCurrentOrder()" class="hidden btn-neon-outline border-rose-500/50 text-rose-300">
-            🗑 Видалити замовлення
-          </button>
-          <div class="flex items-center gap-2 ml-auto">
-            <button type="button" onclick="closeModal('order-modal')" class="btn-neon-outline">Скасувати</button>
-            <button type="submit" class="cta-lime cta-lime-sm">
-              <span>Зберегти замовлення</span>
-              <span class="cta-arrow">→</span>
-            </button>
-          </div>
+        <input id="ord-program" type="text" required class="vice-input" placeholder="Програма / Шоу *" />
+        <input id="ord-address" type="text" required class="vice-input" placeholder="Адреса локації *" />
+        <div class="flex justify-end gap-2 mt-2">
+          <button type="button" onclick="closeModal('order-modal')" class="btn-neon-outline">Скасувати</button>
+          <button type="submit" class="cta-lime cta-lime-sm"><span>Зберегти</span><span class="cta-arrow">→</span></button>
         </div>
       </form>
     </div>
@@ -817,96 +453,35 @@
     <div class="neon-card w-full max-w-md p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-poster text-lg">ДОДАТИ СПІВРОБІТНИКА</h3>
-        <button type="button" onclick="closeModal('add-staff-modal')" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">✕</button>
+        <button type="button" onclick="closeModal('add-staff-modal')" class="w-8 h-8 rounded-full bg-white/10">✕</button>
       </div>
-      <form id="add-staff-form" class="flex flex-col gap-3.5">
-        <div>
-          <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Ім'я *</label>
-          <input id="new-stf-name" type="text" required class="vice-input" placeholder="Наприклад: Марина" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Реальний Google Email (опціонально)</label>
-          <input id="new-stf-email" type="email" class="vice-input" placeholder="Залиште порожнім до першого входу" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Телефон</label>
-            <input id="new-stf-phone" type="tel" class="vice-input" placeholder="+380..." />
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Роль</label>
-            <select id="new-stf-role" class="vice-input">
-              <option value="Аніматор">Аніматор</option>
-              <option value="Стажер">Стажер</option>
-              <option value="Адміністратор">Адміністратор</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Район Вінниці</label>
-          <input id="new-stf-district" type="text" class="vice-input" value="Вишенька" />
-        </div>
+      <form id="add-staff-form" class="flex flex-col gap-3">
+        <input id="new-stf-name" type="text" required class="vice-input" placeholder="Ім'я *" />
+        <input id="new-stf-email" type="email" class="vice-input" placeholder="Google Email (опціонально)" />
+        <input id="new-stf-phone" type="tel" class="vice-input" placeholder="Телефон" />
+        <select id="new-stf-role" class="vice-input">
+          <option value="Аніматор">Аніматор</option>
+          <option value="Стажер">Стажер</option>
+          <option value="Адміністратор">Адміністратор</option>
+        </select>
+        <input id="new-stf-district" type="text" class="vice-input" value="Вишенька" />
         <div class="flex justify-end gap-2 mt-2">
           <button type="button" onclick="closeModal('add-staff-modal')" class="btn-neon-outline">Скасувати</button>
-          <button type="submit" class="cta-lime cta-lime-sm">
-            <span>Додати в команду</span>
-            <span class="cta-arrow">→</span>
-          </button>
+          <button type="submit" class="cta-lime cta-lime-sm"><span>Додати</span><span class="cta-arrow">→</span></button>
         </div>
       </form>
     </div>
   </div>
 
-  <div id="delete-staff-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="neon-card w-full max-w-lg p-6 shadow-2xl">
-      <div class="flex items-start justify-between gap-3 mb-4">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-rose-500/20 border border-rose-500/50 flex items-center justify-center text-2xl">🗑</div>
-          <div>
-            <span class="text-[10px] font-poster text-rose-400 tracking-wider">ВИДАЛЕННЯ ПРОФІЛЮ • ТІЛЬКИ КЕРІВНИК</span>
-            <h3 id="del-stf-title" class="font-poster text-lg">Видалити профіль учасника?</h3>
-          </div>
-        </div>
-        <button type="button" onclick="closeModal('delete-staff-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">✕</button>
-      </div>
-      <input type="hidden" id="del-stf-id" />
-      <div id="del-stf-summary" class="rounded-2xl bg-white/5 border border-[var(--border-subtle)] p-3.5 text-xs text-[var(--text-secondary)] leading-relaxed mb-4"></div>
-      <div class="flex flex-col gap-3 mb-5">
-        <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-black/25 border border-white/10 cursor-pointer">
-          <input id="del-stf-clean-sched" type="checkbox" checked class="w-4 h-4 mt-0.5 accent-[#D9FF43]" />
-          <div class="text-xs">
-            <div class="font-bold text-white">Очистити записи графіка в аркуші <code>Schedules</code></div>
-          </div>
-        </label>
-        <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-black/25 border border-white/10 cursor-pointer">
-          <input id="del-stf-clean-orders" type="checkbox" checked class="w-4 h-4 mt-0.5 accent-[#D9FF43]" />
-          <div class="text-xs">
-            <div class="font-bold text-white">Зняти учасника з незавершених замовлень у <code>Orders</code></div>
-          </div>
-        </label>
-      </div>
-      <div class="flex items-center justify-end gap-3">
-        <button type="button" onclick="closeModal('delete-staff-modal')" class="btn-neon-outline">Скасувати</button>
-        <button id="btn-confirm-delete-staff" type="button" onclick="confirmDeleteStaff()" class="px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-poster text-xs shadow-lg transition cursor-pointer">
-          🗑 Підтвердити видалення профілю
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. JAVASCRIPT ЯДРО ПОРТАЛУ -->
   <script>
     'use strict';
 
     const OWNER_EMAIL = 'andrey.bogatchyk@gmail.com';
     const OFFICE_COORDS = [49.2348, 28.4562];
     const OFFICE_ADDRESS = 'вул. Скалецького, 71, Вінниця';
-    const EXCEL_FILE_NAME = 'Резиденція_Свята_База_та_Зміни.xlsx';
     const STORAGE_KEY = 'rs_portal_snapshot_v3';
     const SETTINGS_KEY = 'rs_portal_settings_v3';
     const SESSION_KEY = 'rs_portal_session_v3';
-    const IDB_NAME = 'rs_portal_offline_db_v3';
-    const IDB_STORE = 'kv';
 
     const DEFAULT_SETTINGS = {
       apiUrl: 'https://script.google.com/macros/s/AKfycbxMcuFvKybl1cbr3nEwd16tlplm79dcxq-QAJkXRCXy9rhK1A2yKiGwlfWF4LKdLQ65/exec',
@@ -916,391 +491,238 @@
       deadlineHour: 20
     };
 
-    const LOCATION_PRESETS = {
-      megamall: { address: 'ТРЦ Мегамолл, вул. 600-річчя, 17Е, Вінниця', type: 'Місто', driveMin: 20, lat: 49.2256, lng: 28.4148 },
-      podillia: { address: 'Район Поділля, вул. Зодчих, 18, Вінниця', type: 'Місто', driveMin: 15, lat: 49.2189, lng: 28.4368 },
-      park: { address: 'Центральний парк ім. Леонтовича, Вінниця', type: 'Місто', driveMin: 12, lat: 49.2342, lng: 28.4545 },
-      sky: { address: 'ТРЦ Sky Park, вул. Миколи Оводова, 51, Вінниця', type: 'Місто', driveMin: 14, lat: 49.2334, lng: 28.4694 },
-      gosteviya: { address: 'Комплекс «Гостевія», с. Стрижавка, Вінницький р-н', type: 'Замісто', driveMin: 35, lat: 49.3081, lng: 28.4785 },
-      butter: { address: 'База відпочинку «Батерфляй», с. Садове', type: 'Замісто', driveMin: 40, lat: 49.2151, lng: 28.2584 },
-      zarvantsi: { address: 'Ресторан «Апрель», с. Зарванці, Хмельницьке шосе', type: 'Замісто', driveMin: 25, lat: 49.2452, lng: 28.3742 }
-    };
-
     const state = {
       settings: { ...DEFAULT_SETTINGS },
       user: null,
       ownerViewAs: 'Керівник',
       activeTab: 'dispatcher',
-      online: navigator.onLine,
       lastSync: null,
       isSyncing: false,
-      isExportingDrive: false,
-      isDemoSeed: false,
       driveExport: null,
       staff: [],
       schedules: [],
       orders: [],
       logs: [],
-      offlineQueue: [],
       animatorPeriodDays: 14,
       draftSlots: {},
-      matrixRange: 'week1',
-      orderFilterDate: '',
-      orderFilterType: 'Усі',
+      matrixRange: 'all14',
       mapFilterDate: '',
-      logFilterType: 'Усі',
-      logSearch: '',
-      selectedAnimatorId: '',
-      animatorSearch: '',
       pendingGoogleProfile: null,
       countdownTimerId: null,
       leafletMap: null,
       adminEditContext: null
     };
 
-    function getFullLogoSVG() {
-      return `
-        <svg viewBox="0 0 420 156" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" role="img" aria-label="Логотип Резиденція СВЯТА">
-          <defs>
-            <linearGradient id="rsCastleGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#A855F7"/><stop offset="55%" stop-color="#6B21A8"/><stop offset="100%" stop-color="#2E1065"/>
-            </linearGradient>
-            <linearGradient id="rsRainbow1" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#10B981"/><stop offset="50%" stop-color="#34D399"/><stop offset="100%" stop-color="#06B6D4"/>
-            </linearGradient>
-            <linearGradient id="rsRainbow2" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#D9FF43"/><stop offset="50%" stop-color="#FACC15"/><stop offset="100%" stop-color="#F58220"/>
-            </linearGradient>
-            <linearGradient id="rsRainbow3" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#FF2E97"/><stop offset="50%" stop-color="#E6007E"/><stop offset="100%" stop-color="#A855F7"/>
-            </linearGradient>
-            <filter id="rsGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-          <path d="M 18 118 A 74 74 0 0 1 166 118" fill="none" stroke="url(#rsRainbow1)" stroke-width="7.5" stroke-linecap="round" filter="url(#rsGlow)"/>
-          <path d="M 30 118 A 62 62 0 0 1 154 118" fill="none" stroke="url(#rsRainbow2)" stroke-width="6.5" stroke-linecap="round"/>
-          <path d="M 42 118 A 50 50 0 0 1 142 118" fill="none" stroke="url(#rsRainbow3)" stroke-width="6" stroke-linecap="round"/>
-          <g stroke="#F58220" stroke-width="1.6" stroke-linejoin="round">
-            <rect x="52" y="76" width="20" height="44" rx="2" fill="url(#rsCastleGrad)"/>
-            <polygon points="50,76 62,56 74,76" fill="#E6007E"/>
-            <rect x="112" y="76" width="20" height="44" rx="2" fill="url(#rsCastleGrad)"/>
-            <polygon points="110,76 122,56 134,76" fill="#E6007E"/>
-            <rect x="74" y="62" width="36" height="58" rx="2" fill="url(#rsCastleGrad)"/>
-            <polygon points="71,62 92,34 113,62" fill="#9333EA"/>
-            <path d="M81 120 V98 A11 11 0 0 1 103 98 V120 Z" fill="#D9FF43" stroke="#FF9E2C"/>
-          </g>
-          <text x="184" y="76" font-family="Montserrat, sans-serif" font-weight="800" font-size="31" fill="#34D399" letter-spacing="-0.5" filter="url(#rsGlow)">Резиденція</text>
-          <text x="184" y="119" font-family="Montserrat, sans-serif" font-weight="900" font-size="45" fill="#FF2E97" letter-spacing="1.5" filter="url(#rsGlow)">СВЯТА</text>
-          <text x="186" y="139" font-family="Inter, sans-serif" font-weight="700" font-size="11.5" fill="#D9FF43" letter-spacing="2.8">EVENT AGENCY • ВІННИЦЯ</text>
-        </svg>
-      `;
+    /**
+     * Нормалізація ролі з Google Таблиці (ігнорує пробіли та регістр)
+     */
+    function normalizeRole(rawRole, email) {
+      if (String(email || '').trim().toLowerCase() === OWNER_EMAIL) return 'Керівник';
+      const r = String(rawRole || '').trim().toLowerCase();
+      if (r === 'адміністратор' || r === 'администратор' || r === 'адмін' || r === 'admin') return 'Адміністратор';
+      if (r === 'стажер' || r === 'intern') return 'Стажер';
+      if (r === 'керівник' || r === 'власник' || r === 'owner' || r === 'boss') return 'Керівник';
+      return 'Аніматор';
     }
 
+    function getFullLogoSVG() {
+      return `
+        <svg viewBox="0 0 420 156" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+          <path d="M 18 118 A 74 74 0 0 1 166 118" fill="none" stroke="#10B981" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M 30 118 A 62 62 0 0 1 154 118" fill="none" stroke="#D9FF43" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 42 118 A 50 50 0 0 1 142 118" fill="none" stroke="#FF2E97" stroke-width="6" stroke-linecap="round"/>
+          <rect x="74" y="62" width="36" height="58" rx="2" fill="#6B21A8" stroke="#F58220" stroke-width="1.6"/>
+          <polygon points="71,62 92,34 113,62" fill="#9333EA" stroke="#F58220" stroke-width="1.6"/>
+          <path d="M81 120 V98 A11 11 0 0 1 103 98 V120 Z" fill="#D9FF43"/>
+          <text x="184" y="76" font-family="Montserrat, sans-serif" font-weight="800" font-size="31" fill="#34D399">Резиденція</text>
+          <text x="184" y="119" font-family="Montserrat, sans-serif" font-weight="900" font-size="45" fill="#FF2E97">СВЯТА</text>
+          <text x="186" y="139" font-family="Inter, sans-serif" font-weight="700" font-size="11.5" fill="#D9FF43" letter-spacing="2.8">EVENT AGENCY • ВІННИЦЯ</text>
+        </svg>`;
+    }
     function getCompactLogoSVG() {
       return `
-        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" role="img" aria-label="Резиденція Свята">
-          <defs>
-            <linearGradient id="rsMiniBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1A0B2E"/><stop offset="50%" stop-color="#6B21A8"/><stop offset="85%" stop-color="#E6007E"/><stop offset="100%" stop-color="#F58220"/>
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="16" fill="url(#rsMiniBg)"/>
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <rect width="64" height="64" rx="16" fill="#6B21A8"/>
           <path d="M10 38 A22 22 0 0 1 54 38" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round"/>
           <path d="M15 38 A17 17 0 0 1 49 38" fill="none" stroke="#D9FF43" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M20 38 A12 12 0 0 1 44 38" fill="none" stroke="#FF2E97" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M20 50 V33 H25 V28 H29 V33 H30 V24 L32 19 L34 24 V33 H35 V28 H39 V33 H44 V50 Z" fill="#2E1065" stroke="#F58220" stroke-width="1.3"/>
+          <path d="M20 50 V33 H44 V50 Z" fill="#2E1065" stroke="#F58220" stroke-width="1.5"/>
           <path d="M28 50 V42 A4 4 0 0 1 36 42 V50 Z" fill="#D9FF43"/>
-        </svg>
-      `;
+        </svg>`;
     }
 
     function decodeJwtPayloadUTF8(token) {
-      const parts = String(token || '').split('.');
-      if (parts.length < 2) throw new Error('Некоректний JWT токен');
-      let base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
-      const pad = base64.length % 4;
-      if (pad) base64 += '='.repeat(4 - pad);
-      const binary = atob(base64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      let b64 = String(token || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      if (b64.length % 4) b64 += '='.repeat(4 - (b64.length % 4));
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return JSON.parse(new TextDecoder('utf-8').decode(bytes));
     }
 
     const OfflineStore = {
-      openDB() {
-        return new Promise((resolve) => {
-          if (!('indexedDB' in window)) return resolve(null);
-          const req = indexedDB.open(IDB_NAME, 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => resolve(null);
-        });
-      },
-      async writeIDB(key, value) {
+      saveSnapshot() {
         try {
-          const db = await this.openDB();
-          if (!db) return;
-          db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(value, key);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            staff: state.staff, schedules: state.schedules, orders: state.orders,
+            logs: state.logs, driveExport: state.driveExport, lastSync: state.lastSync
+          }));
         } catch (e) {}
       },
-      async readIDB(key) {
-        try {
-          const db = await this.openDB();
-          if (!db) return null;
-          return await new Promise((resolve) => {
-            const req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key);
-            req.onsuccess = () => resolve(req.result || null);
-            req.onerror = () => resolve(null);
-          });
-        } catch (e) { return null; }
-      },
-      saveSnapshot() {
-        const snapshot = {
-          staff: state.staff, schedules: state.schedules, orders: state.orders,
-          logs: state.logs, offlineQueue: state.offlineQueue, driveExport: state.driveExport,
-          lastSync: state.lastSync, isDemoSeed: state.isDemoSeed
-        };
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot)); } catch (e) {}
-        this.writeIDB(STORAGE_KEY, snapshot);
-      },
-      loadSnapshotSync() {
-        try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
-      },
-      saveSettings() {
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
-        this.writeIDB(SETTINGS_KEY, state.settings);
-      },
+      loadSnapshotSync() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { return null; } },
+      saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings)); },
       loadSettingsSync() {
         try {
-          const raw = localStorage.getItem(SETTINGS_KEY);
-          const parsed = raw ? JSON.parse(raw) : {};
-          return {
-            ...DEFAULT_SETTINGS,
-            ...parsed,
-            apiUrl: parsed.apiUrl || DEFAULT_SETTINGS.apiUrl,
-            googleClientId: parsed.googleClientId || DEFAULT_SETTINGS.googleClientId
-          };
+          const p = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+          return { ...DEFAULT_SETTINGS, ...p, apiUrl: p.apiUrl || DEFAULT_SETTINGS.apiUrl, googleClientId: p.googleClientId || DEFAULT_SETTINGS.googleClientId };
         } catch (e) { return { ...DEFAULT_SETTINGS }; }
       },
-      saveSession(user) {
-        if (user) localStorage.setItem(SESSION_KEY, JSON.stringify(user));
-        else localStorage.removeItem(SESSION_KEY);
-      },
-      loadSessionSync() {
-        try { const raw = localStorage.getItem(SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
-      }
+      saveSession(u) { if (u) localStorage.setItem(SESSION_KEY, JSON.stringify(u)); else localStorage.removeItem(SESSION_KEY); },
+      loadSessionSync() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { return null; } }
     };
 
-    function toISODate(d) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-    function addDays(baseDate, offset) {
-      return new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + offset);
-    }
+    function toISODate(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
     function getPeriodDates(days = 14) {
       const today = new Date();
-      const wdNames = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-      const wdFull = ['Неділя', 'Понеділок', 'Вівторок', 'Середа', 'Четвер', 'П’ятниця', 'Субота'];
-      const list = [];
+      const wdS = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+      const wdF = ['Неділя', 'Понеділок', 'Вівторок', 'Середа', 'Четвер', 'П’ятниця', 'Субота'];
+      const res = [];
       for (let i = 0; i < days; i++) {
         const d = addDays(today, i);
         const wd = d.getDay();
-        list.push({
+        res.push({
           iso: toISODate(d),
           dayNum: String(d.getDate()).padStart(2, '0'),
-          monthNum: String(d.getMonth() + 1).padStart(2, '0'),
           shortDate: `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`,
-          weekdayShort: wdNames[wd],
-          weekdayFull: wdFull[wd],
+          weekdayShort: wdS[wd],
+          weekdayFull: wdF[wd],
           isWeekend: wd === 0 || wd === 6
         });
       }
-      return list;
+      return res;
     }
-    function calculateNextSubmitDate(periodDays) {
-      const target = addDays(new Date(), Math.max(5, Number(periodDays || 14) - 2));
-      target.setHours(10, 0, 0, 0);
-      return target.toISOString();
-    }
-    function formatTimeHM(iso) {
-      if (!iso) return '';
-      const d = new Date(iso);
-      return isNaN(d.getTime()) ? '' : `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-    }
-    function formatDateTimeShort(iso) {
-      if (!iso) return '—';
-      const d = new Date(iso);
-      if (isNaN(d.getTime())) return String(iso);
-      return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-    }
-    function escapeHtml(str) {
-      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-    function escapeXml(str) {
-      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
-    }
+    function calculateNextSubmitDate(periodDays) { const t = addDays(new Date(), Math.max(5, (periodDays || 14) - 2)); t.setHours(10, 0, 0, 0); return t.toISOString(); }
+    function formatTimeHM(iso) { if (!iso) return ''; const d = new Date(iso); return isNaN(d.getTime()) ? '' : `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+    function formatDateTimeShort(iso) { if (!iso) return '—'; const d = new Date(iso); return isNaN(d.getTime()) ? String(iso) : `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+    function escapeHtml(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-    function buildInitialLocalSeed() {
-      const nowIso = new Date().toISOString();
-      return {
-        staff: [{ id: 'owner-andrey', name: 'Андрій', email: OWNER_EMAIL, phone: '', role: 'Керівник', access: 'active', district: 'Центр (Скалецького)', submitStatus: 'Вчасно' }],
-        schedules: [], orders: [], logs: [{ time: formatDateTimeShort(nowIso), event: 'Ініціалізація порталу', type: 'system', change: 'Готово до роботи з Google Apps Script', author: 'Андрій (Керівник)' }],
-        offlineQueue: [], driveExport: null, lastSync: nowIso, isDemoSeed: false
-      };
+    function normalizeDateKey(val) {
+      if (!val) return '';
+      const str = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) return toISODate(d);
+      return str.slice(0, 10);
     }
 
     async function apiGet(action) {
-      if (!state.settings.apiUrl) return { ok: false, offlineOrUnconfigured: true };
       const sep = state.settings.apiUrl.includes('?') ? '&' : '?';
       const res = await fetch(`${state.settings.apiUrl}${sep}action=${encodeURIComponent(action)}&_t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     }
     async function apiPost(payload) {
-      if (!state.settings.apiUrl) return { ok: true, localOnly: true };
-      if (!navigator.onLine) { enqueueOfflineMutation(payload); return { ok: true, queued: true }; }
       try {
         const res = await fetch(state.settings.apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), redirect: 'follow' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        if (json && json.driveExport && json.driveExport.ok) state.driveExport = json.driveExport;
-        return json;
-      } catch (err) {
-        enqueueOfflineMutation(payload);
-        return { ok: true, queued: true, error: err.message };
-      }
+        return await res.json();
+      } catch (e) { return { ok: false, message: e.message }; }
     }
-    function enqueueOfflineMutation(payload) {
-      state.offlineQueue.push({ id: 'q-' + Date.now(), queuedAt: new Date().toISOString(), payload });
-      OfflineStore.saveSnapshot();
-      updateSyncBadge();
-    }
-    async function flushOfflineQueue() {
-      if (!state.settings.apiUrl || !navigator.onLine || state.offlineQueue.length === 0) return;
-      const remaining = [];
-      let sent = 0;
-      for (const item of state.offlineQueue) {
-        try {
-          const res = await fetch(state.settings.apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item.payload), redirect: 'follow' });
-          const data = await res.json();
-          if (data && data.ok) { sent++; if (data.driveExport && data.driveExport.ok) state.driveExport = data.driveExport; }
-          else remaining.push(item);
-        } catch (e) { remaining.push(item); }
-      }
-      state.offlineQueue = remaining;
-      OfflineStore.saveSnapshot();
-      updateSyncBadge();
-      if (sent > 0) { showToast(`Синхронізовано змін: ${sent}`, 'success'); await syncAllData(false); }
-    }
+
     async function syncAllData(manual = false) {
       if (!state.settings.apiUrl || !navigator.onLine || state.isSyncing) return;
-      state.isSyncing = true;
-      updateSyncBadge();
+      state.isSyncing = true; updateSyncBadge();
       try {
-        if (state.offlineQueue.length > 0) await flushOfflineQueue();
         const data = await apiGet('getAll');
         if (data && data.ok) {
-          state.staff = Array.isArray(data.staff) ? data.staff : state.staff;
-          state.schedules = Array.isArray(data.schedules) ? data.schedules : state.schedules;
-          state.orders = Array.isArray(data.orders) ? data.orders : state.orders;
+          state.staff = (Array.isArray(data.staff) ? data.staff : state.staff).map(s => ({
+            ...s,
+            email: String(s.email || '').trim().toLowerCase(),
+            role: normalizeRole(s.role, s.email)
+          }));
+          state.schedules = (Array.isArray(data.schedules) ? data.schedules : []).map(sc => ({
+            ...sc,
+            date: normalizeDateKey(sc.date),
+            locked: sc.locked === true || String(sc.locked).toUpperCase() === 'TRUE' || String(sc.locked) === 'ТАК'
+          }));
+          state.orders = (Array.isArray(data.orders) ? data.orders : []).map(o => ({ ...o, date: normalizeDateKey(o.date) }));
           state.logs = Array.isArray(data.logs) ? data.logs : state.logs;
-          if (data.driveExport && data.driveExport.ok) state.driveExport = data.driveExport;
           state.lastSync = data.timestamp || new Date().toISOString();
           ensureOwnerInStaff();
+
+          // АВТОМАТИЧНО ОНОВЛЮЄМО РОЛЬ ПОТОЧНОГО КОРИСТУВАЧА (напр. Марії) ІЗ ТАБЛИЦІ STAFF
+          if (state.user) {
+            const fresh = state.staff.find(s =>
+              (s.email && state.user.email && s.email === String(state.user.email).trim().toLowerCase()) ||
+              (s.id && String(s.id) === String(state.user.id))
+            );
+            if (fresh) {
+              const prevRole = state.user.role;
+              state.user = { ...fresh };
+              OfflineStore.saveSession(state.user);
+              if (prevRole !== fresh.role && !isTrueOwner()) {
+                state.activeTab = canAdminister() ? 'dispatcher' : 'animator';
+              }
+            }
+          }
+
           OfflineStore.saveSnapshot();
           renderApp();
-          if (manual) showToast('Дані синхронізовано!', 'success');
-        } else if (manual) showToast(data?.message || 'Помилка синхронізації', 'error');
+          if (manual) showToast('Дані синхронізовано з Google Таблицею!', 'success');
+        }
       } catch (err) {
         if (manual) showToast('Помилка: ' + err.message, 'error');
       } finally {
-        state.isSyncing = false;
-        updateSyncBadge();
+        state.isSyncing = false; updateSyncBadge();
       }
     }
+
     function ensureOwnerInStaff() {
       if (!state.staff.some(s => String(s.email || '').toLowerCase() === OWNER_EMAIL)) {
         state.staff.unshift({ id: 'owner-andrey', name: 'Андрій', email: OWNER_EMAIL, phone: '', role: 'Керівник', access: 'active', district: 'Центр (Скалецького)', submitStatus: 'Вчасно' });
       }
     }
 
-    async function exportExcelToGoogleDrive() {
-      if (!canAdminister()) return;
-      if (!state.settings.apiUrl) { downloadLocalExcelWorkbook(); return; }
-      const res = await apiPost({ action: 'exportExcelToDrive', actorEmail: state.user.email });
-      if (res && res.ok && res.fileUrl) {
-        state.driveExport = res;
-        OfflineStore.saveSnapshot();
-        renderApp();
-        showToast('Excel збережено на Google Диск!', 'success');
-      } else showToast(res?.message || 'Помилка експорту Excel', 'error');
-    }
-
-    function downloadLocalExcelWorkbook() {
-      const buildSheet = (name, headers, rows) => {
-        const h = `<Row>${headers.map(x => `<Cell><Data ss:Type="String">${escapeXml(x)}</Data></Cell>`).join('')}</Row>`;
-        const b = rows.map(r => `<Row>${r.map(v => `<Cell><Data ss:Type="String">${escapeXml(v)}</Data></Cell>`).join('')}</Row>`).join('');
-        return `<Worksheet ss:Name="${escapeXml(name)}"><Table>${h}${b}</Table></Worksheet>`;
-      };
-      const xml = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">${
-        buildSheet('Команда', ['ID','Ім’я','Email','Телефон','Роль','Доступ','Район','Статус'], state.staff.map(s=>[s.id,s.name,s.email||'',s.phone||'',s.role,s.access||'active',s.district||'',s.submitStatus||'']))
-      }${
-        buildSheet('Замовлення', ['ID','Дата','Час','Програма','Адреса','Тип'], state.orders.map(o=>[o.id,o.date,o.startTime,o.program,o.address,o.type]))
-      }</Workbook>`;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8' }));
-      a.download = `Резиденція_Свята_${toISODate(new Date())}.xls`;
-      a.click();
-    }
-
-    function getEffectiveRole() { return state.user ? (isTrueOwner() ? (state.ownerViewAs || 'Керівник') : (state.user.role || 'Аніматор')) : 'Аніматор'; }
+    function getEffectiveRole() { return state.user ? (isTrueOwner() ? (state.ownerViewAs || 'Керівник') : normalizeRole(state.user.role, state.user.email)) : 'Аніматор'; }
     function isTrueOwner() { return Boolean(state.user && String(state.user.email || '').toLowerCase() === OWNER_EMAIL); }
     function canAdminister() { const r = getEffectiveRole(); return r === 'Керівник' || r === 'Адміністратор'; }
 
     function initGoogleSignIn() {
-      const container = document.getElementById('gsi-button-container');
-      const hint = document.getElementById('gsi-status-hint');
-      if (!container || !hint) return;
-      const clientId = String(state.settings.googleClientId || '').trim();
-      if (!clientId) { hint.textContent = 'Google OAuth Client ID не вказано.'; return; }
+      const c = document.getElementById('gsi-button-container');
+      if (!c) return;
       if (typeof google !== 'undefined' && google.accounts && google.accounts.id) {
-        try {
-          google.accounts.id.initialize({ client_id: clientId, callback: handleGoogleCredentialResponse, auto_select: false });
-          container.innerHTML = '';
-          google.accounts.id.renderButton(container, { theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', locale: 'uk', width: 300 });
-          hint.textContent = 'Захищений вхід через ваш Google-акаунт.';
-        } catch (err) { hint.textContent = 'Помилка Google Sign-In: ' + err.message; }
+        google.accounts.id.initialize({ client_id: state.settings.googleClientId, callback: handleGoogleCredentialResponse });
+        c.innerHTML = '';
+        google.accounts.id.renderButton(c, { theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', locale: 'uk', width: 300 });
       } else if (navigator.onLine) setTimeout(initGoogleSignIn, 800);
     }
 
     async function handleGoogleCredentialResponse(response) {
-      try {
-        const payload = decodeJwtPayloadUTF8(response.credential);
-        const email = String(payload.email || '').trim().toLowerCase();
-        const name = String(payload.name || payload.given_name || 'Співробітник').trim();
-        if (!email) return;
-        if (email === OWNER_EMAIL) {
-          ensureOwnerInStaff();
-          completeSignIn(state.staff.find(s => String(s.email).toLowerCase() === OWNER_EMAIL));
-          return;
-        }
-        const existing = state.staff.find(s => String(s.email || '').toLowerCase() === email);
-        if (existing) {
-          if (existing.access === 'blocked') { showToast('Доступ заблоковано.', 'error'); return; }
-          completeSignIn(existing);
-          return;
-        }
-        state.pendingGoogleProfile = { email, name };
-        document.getElementById('onb-email-label').textContent = email;
-        document.getElementById('onb-name').value = name;
-        openModal('onboarding-modal');
-      } catch (err) { showToast('Помилка JWT: ' + err.message, 'error'); }
-    }
+      const payload = decodeJwtPayloadUTF8(response.credential);
+      const email = String(payload.email || '').trim().toLowerCase();
+      if (email === OWNER_EMAIL) { ensureOwnerInStaff(); completeSignIn(state.staff.find(s => String(s.email).toLowerCase() === OWNER_EMAIL)); return; }
 
+      // Спочатку підтягуємо найсвіжіший список Staff із Google Таблиці, щоб бачити вручну задану роль (напр. Марії)
+      if (navigator.onLine && state.settings.apiUrl) {
+        try {
+          const data = await apiGet('getAll');
+          if (data && data.ok && Array.isArray(data.staff)) {
+            state.staff = data.staff.map(s => ({
+              ...s,
+              email: String(s.email || '').trim().toLowerCase(),
+              role: normalizeRole(s.role, s.email)
+            }));
+            OfflineStore.saveSnapshot();
+          }
+        } catch (e) {}
+      }
+
+      const existing = state.staff.find(s => String(s.email || '').trim().toLowerCase() === email);
+      if (existing) { completeSignIn(existing); return; }
+
+      state.pendingGoogleProfile = { email, name: payload.name || 'Аніматор' };
+      document.getElementById('onb-email-label').textContent = email;
+      document.getElementById('onb-name').value = payload.name || '';
+      openModal('onboarding-modal');
+    }
     function cancelOnboarding() { state.pendingGoogleProfile = null; closeModal('onboarding-modal'); }
     async function submitOnboarding(e) {
       e.preventDefault();
@@ -1310,33 +732,29 @@
         name: document.getElementById('onb-name').value.trim(),
         email: state.pendingGoogleProfile.email,
         phone: document.getElementById('onb-phone').value.trim(),
-        role: document.getElementById('onb-role').value === 'Стажер' ? 'Стажер' : 'Аніматор',
+        role: document.getElementById('onb-role').value,
         access: 'active',
         district: document.getElementById('onb-district').value,
         submitStatus: 'Не подано'
       };
-      const res = await apiPost({ action: 'registerAnimator', ...newUser });
-      const finalUser = (res && res.user) ? res.user : newUser;
-      state.staff.push(finalUser);
+      await apiPost({ action: 'registerAnimator', ...newUser });
+      state.staff.push(newUser);
       OfflineStore.saveSnapshot();
-      state.pendingGoogleProfile = null;
       closeModal('onboarding-modal');
-      completeSignIn(finalUser);
+      completeSignIn(newUser);
     }
 
-    function ownerDirectLogin() {
-      ensureOwnerInStaff();
-      completeSignIn(state.staff.find(s => String(s.email).toLowerCase() === OWNER_EMAIL));
-    }
+    function ownerDirectLogin() { ensureOwnerInStaff(); completeSignIn(state.staff.find(s => String(s.email).toLowerCase() === OWNER_EMAIL)); }
     function completeSignIn(userObj) {
-      state.user = { ...userObj };
-      state.ownerViewAs = userObj.role === 'Керівник' ? 'Керівник' : userObj.role;
+      const normalized = { ...userObj, role: normalizeRole(userObj.role, userObj.email) };
+      state.user = normalized;
+      state.ownerViewAs = normalized.role === 'Керівник' ? 'Керівник' : normalized.role;
       OfflineStore.saveSession(state.user);
       state.activeTab = canAdminister() ? 'dispatcher' : 'animator';
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
       renderApp();
-      if (state.settings.apiUrl && navigator.onLine) syncAllData(false);
+      if (navigator.onLine) syncAllData(false);
     }
     function logoutUser() {
       stopCountdownTimer(); destroyLeafletMap();
@@ -1389,13 +807,15 @@
         ownerBar.classList.remove('hidden'); ownerBar.classList.add('lg:flex');
         ownerBar.querySelectorAll('.viewas-btn').forEach(btn => {
           btn.className = btn.dataset.viewas === role
-            ? 'viewas-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-vice-lime text-vice-bg transition'
-            : 'viewas-btn px-2.5 py-1 rounded-full text-[11px] font-bold text-[var(--text-secondary)] hover:text-white transition';
+            ? 'viewas-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-vice-lime text-vice-bg'
+            : 'viewas-btn px-2.5 py-1 rounded-full text-[11px] font-bold text-[var(--text-secondary)] hover:text-white';
         });
       } else ownerBar.classList.add('hidden');
-      document.getElementById('demo-mode-banner').classList.toggle('hidden', Boolean(state.settings.apiUrl) || !canAdminister());
       updateSyncBadge();
-      renderNavigation();
+      const tabs = getNavigationTabs();
+      document.getElementById('desktop-nav').innerHTML = tabs.map(t => `<button type="button" onclick="switchTab('${t.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap ${state.activeTab === t.id ? 'bg-vice-lime text-vice-bg shadow-lg' : 'bg-white/5 text-[var(--text-secondary)] border border-[var(--border-subtle)]'}">${t.icon} ${t.label}</button>`).join('');
+      document.getElementById('mobile-nav').innerHTML = tabs.slice(0, 5).map(t => `<button type="button" onclick="switchTab('${t.id}')" class="flex-1 flex flex-col items-center py-1.5 rounded-2xl ${state.activeTab === t.id ? 'bg-vice-lime text-vice-bg font-extrabold' : 'text-[var(--text-secondary)]'}"><span class="text-lg leading-none">${t.icon}</span><span class="text-[10px] mt-1">${t.short}</span></button>`).join('');
+
       const main = document.getElementById('main-content');
       if (state.activeTab === 'animator') { main.innerHTML = renderAnimatorCabinet(); startCountdownTimerIfLocked(); }
       else if (state.activeTab === 'dispatcher') main.innerHTML = renderDispatcherDashboard();
@@ -1405,30 +825,224 @@
       else if (state.activeTab === 'settings') main.innerHTML = renderSettingsPage();
     }
 
-    function renderNavigation() {
-      const tabs = getNavigationTabs();
-      document.getElementById('desktop-nav').innerHTML = tabs.map(t => `<button type="button" onclick="switchTab('${t.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${state.activeTab === t.id ? 'bg-vice-lime text-vice-bg shadow-lg' : 'bg-white/5 text-[var(--text-secondary)] border border-[var(--border-subtle)]'}">${t.icon} ${t.label}</button>`).join('');
-      document.getElementById('mobile-nav').innerHTML = tabs.slice(0, 5).map(t => `<button type="button" onclick="switchTab('${t.id}')" class="flex-1 flex flex-col items-center py-1.5 rounded-2xl ${state.activeTab === t.id ? 'bg-vice-lime text-vice-bg font-extrabold' : 'text-[var(--text-secondary)]'}"><span class="text-lg leading-none">${t.icon}</span><span class="text-[10px] mt-1">${t.short}</span></button>`).join('');
-    }
-
     function updateSyncBadge() {
-      const badge = document.getElementById('sync-status-badge');
-      if (!badge) return;
-      if (state.isSyncing) badge.textContent = '↻ Синхронізація...';
-      else if (navigator.onLine) badge.textContent = `● Онлайн • оновлено о ${formatTimeHM(state.lastSync) || formatTimeHM(new Date().toISOString())}`;
-      else badge.textContent = `● Офлайн • збережена копія від ${formatDateTimeShort(state.lastSync)}`;
+      const b = document.getElementById('sync-status-badge');
+      if (!b) return;
+      b.textContent = state.isSyncing ? '↻ Синхронізація...' : navigator.onLine ? `● Онлайн • оновлено о ${formatTimeHM(state.lastSync) || formatTimeHM(new Date().toISOString())}` : `● Офлайн • копія від ${formatDateTimeShort(state.lastSync)}`;
     }
 
     function getSchedulesForUser(id, email) {
       const e = String(email || '').toLowerCase();
-      return state.schedules.filter(s => (id && s.animatorId === id) || (e && String(s.email || '').toLowerCase() === e));
+      return state.schedules.filter(s => (id && String(s.animatorId) === String(id)) || (e && String(s.email || '').toLowerCase() === e));
     }
     function getUserScheduleMap(id, email) {
       const map = {};
-      getSchedulesForUser(id, email).forEach(s => { map[s.date] = s; });
+      getSchedulesForUser(id, email).forEach(s => { map[normalizeDateKey(s.date)] = s; });
       return map;
     }
 
+    /* ================= ПАНЕЛЬ ДИСПЕТЧЕРА З ПОВНОЮ МАТРИЦЕЮ ГРАФІКІВ ================= */
+    function renderDispatcherDashboard() {
+      const allDates = getPeriodDates(14);
+      const visibleDates = state.matrixRange === 'week1'
+        ? allDates.slice(0, 7)
+        : state.matrixRange === 'week2'
+          ? allDates.slice(7, 14)
+          : allDates;
+
+      const activeStaff = state.staff.filter(s => s.access !== 'blocked');
+
+      return `
+        <div class="flex flex-col gap-5">
+          <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="neon-card p-5"><div class="text-[11px] font-poster text-vice-sunset">ЗАМОВЛЕННЯ</div><div class="font-poster text-3xl mt-1">${state.orders.length}</div></div>
+            <div class="neon-card p-5"><div class="text-[11px] font-poster text-vice-lime">КОМАНДА</div><div class="font-poster text-3xl mt-1 text-vice-lime">${activeStaff.length}</div></div>
+            <div class="neon-card p-5"><div class="text-[11px] font-poster text-vice-magenta">ГРАФІКИ (ЗАПИСІВ)</div><div class="font-poster text-3xl mt-1">${state.schedules.length}</div></div>
+            <div class="neon-card p-5"><div class="text-[11px] font-poster text-emerald-400">ЖУРНАЛ</div><div class="font-poster text-3xl mt-1 text-emerald-400">${state.logs.length}</div></div>
+          </section>
+
+          <section class="neon-card-subtle p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="openOrderModal()" class="cta-lime cta-lime-sm"><span>+ Нове замовлення</span><span class="cta-arrow">→</span></button>
+              <button type="button" onclick="exportExcelToGoogleDrive()" class="cta-lime cta-lime-sm"><span>💾 Зберегти Excel на Google Диск</span><span class="cta-arrow">→</span></button>
+              <button type="button" onclick="openModal('add-staff-modal')" class="btn-neon-outline">+ Додати аніматора</button>
+            </div>
+            <div class="flex items-center gap-1 p-1 rounded-full bg-white/5 border border-[var(--border-subtle)]">
+              ${[
+                { id: 'week1', label: 'Тиждень 1' },
+                { id: 'week2', label: 'Тиждень 2' },
+                { id: 'all14', label: 'Усі 14 днів' }
+              ].map(r => `
+                <button type="button" onclick="state.matrixRange='${r.id}'; renderApp()" class="px-3 py-1.5 rounded-full text-xs font-bold transition ${
+                  state.matrixRange === r.id ? 'bg-vice-lime text-vice-bg' : 'text-[var(--text-secondary)] hover:text-white'
+                }">${r.label}</button>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="neon-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-vice-lime text-vice-bg font-poster text-[10px]">ОФЛАЙН-МАТРИЦЯ</span>
+                <h2 class="font-poster text-xl sm:text-2xl mt-1">ГРАФІКИ ДОСТУПНОСТІ КОМАНДИ</h2>
+              </div>
+              <span class="text-xs text-[var(--text-muted)]">Натисніть на клітинку або ✏️ для ручного редагування слотів</span>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-[var(--border-subtle)]">
+              <table class="w-full text-left border-collapse min-w-[780px]">
+                <thead>
+                  <tr class="bg-white/5 border-b border-[var(--border-subtle)]">
+                    <th class="sticky left-0 z-10 bg-[var(--bg-elevated)] px-4 py-3 text-xs font-poster min-w-[200px]">АНІМАТОР / РОЛЬ</th>
+                    ${visibleDates.map(d => `
+                      <th class="px-2 py-2.5 text-center border-l border-[var(--border-subtle)] ${d.isWeekend ? 'bg-vice-sunset/15' : ''}">
+                        <div class="text-[10px] font-poster ${d.isWeekend ? 'text-vice-amber' : 'text-[var(--text-muted)]'}">${d.weekdayShort}</div>
+                        <div class="text-xs font-extrabold">${d.shortDate}</div>
+                      </th>
+                    `).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${activeStaff.map((m, idx) => {
+                    const uMap = getUserScheduleMap(m.id, m.email);
+                    const hasLocked = Object.values(uMap).some(r => r.locked);
+                    return `
+                      <tr class="border-b border-[var(--border-subtle)] ${idx % 2 === 1 ? 'bg-[var(--table-stripe)]' : ''} hover:bg-vice-purple/10">
+                        <td class="sticky left-0 z-10 bg-[var(--bg-elevated)] px-4 py-3 border-r border-[var(--border-subtle)]">
+                          <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                              <div class="font-bold text-sm truncate">${escapeHtml(m.name)} ${hasLocked ? '🔒' : ''}</div>
+                              <div class="text-[10px] text-[var(--text-muted)]">${escapeHtml(m.role)} • ${escapeHtml(m.district || 'Вінниця')}</div>
+                            </div>
+                            <button type="button" onclick="openAdminScheduleModal('${m.id}')" title="Змінити графік вручну" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-vice-sunset/30 border border-[var(--border-subtle)] text-xs flex items-center justify-center">✏️</button>
+                          </div>
+                        </td>
+                        ${visibleDates.map(d => {
+                          const rec = uMap[d.iso];
+                          const mo = rec && rec.morning;
+                          const dy = rec && rec.day;
+                          const ev = rec && rec.evening;
+                          const any = mo || dy || ev;
+                          return `
+                            <td onclick="openAdminScheduleModal('${m.id}','${d.iso}')" class="px-1.5 py-2 text-center border-l border-[var(--border-subtle)] cursor-pointer hover:bg-vice-lime/10 ${d.isWeekend ? 'bg-vice-sunset/5' : ''}">
+                              ${any ? `
+                                <div class="flex flex-col items-center gap-0.5">
+                                  ${mo ? `<span title="Ранок: ${escapeHtml(mo)}" class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">Р ${escapeHtml(mo === '1' ? '' : mo)}</span>` : ''}
+                                  ${dy ? `<span title="День: ${escapeHtml(dy)}" class="px-1.5 py-0.5 rounded bg-vice-lime/20 text-vice-lime text-[9px] font-bold">Д ${escapeHtml(dy === '1' ? '' : dy)}</span>` : ''}
+                                  ${ev ? `<span title="Вечір: ${escapeHtml(ev)}" class="px-1.5 py-0.5 rounded bg-vice-magenta/20 text-pink-300 text-[9px] font-bold">В ${escapeHtml(ev === '1' ? '' : ev)}</span>` : ''}
+                                </div>
+                              ` : `<span class="text-[11px] text-[var(--text-muted)] opacity-40">—</span>`}
+                            </td>
+                          `;
+                        }).join('')}
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="neon-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-poster text-xl">ЗАМОВЛЕННЯ (${state.orders.length})</h2>
+              <button type="button" onclick="openOrderModal()" class="text-xs font-bold text-vice-lime hover:underline">+ Створити замовлення</button>
+            </div>
+            ${state.orders.length === 0 ? `
+              <div class="text-center text-xs text-[var(--text-muted)] py-6">Поки що замовлень немає. Натисніть «+ Нове замовлення», щоб додати перше свято.</div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${state.orders.map(o => `
+                  <div class="rounded-2xl bg-white/5 border border-[var(--border-subtle)] p-4 flex flex-col gap-1.5">
+                    <div class="flex justify-between items-center text-[11px]">
+                      <span class="px-2 py-0.5 rounded-full font-poster ${o.type === 'Замісто' ? 'bg-vice-sunset text-vice-bg' : 'bg-emerald-400 text-vice-bg'}">${escapeHtml(o.type)}</span>
+                      <span class="text-vice-lime font-bold">${escapeHtml(o.date)} • ${escapeHtml(o.startTime)}</span>
+                    </div>
+                    <div class="font-bold text-sm">${escapeHtml(o.program)}</div>
+                    <div class="text-xs text-[var(--text-secondary)]">📍 ${escapeHtml(o.address)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </section>
+        </div>`;
+    }
+
+    function openAdminScheduleModal(animatorId, focusDateIso = '') {
+      const m = state.staff.find(s => String(s.id) === String(animatorId));
+      if (!m) return;
+      const dates = focusDateIso ? getPeriodDates(14).filter(d => d.iso === focusDateIso) : getPeriodDates(14);
+      const uMap = getUserScheduleMap(m.id, m.email);
+      state.adminEditContext = { animatorId: m.id, name: m.name, email: m.email || '', dates: dates.map(d => d.iso), draft: {} };
+      dates.forEach(d => {
+        const r = uMap[d.iso] || {};
+        state.adminEditContext.draft[d.iso] = { morning: r.morning || '', day: r.day || '', evening: r.evening || '' };
+      });
+      document.getElementById('adm-sched-title').textContent = `Графік: ${m.name}`;
+      document.getElementById('adm-sched-subtitle').textContent = focusDateIso ? `Дата: ${focusDateIso}` : 'Весь 14-денний період';
+      document.getElementById('adm-sched-reason').value = '';
+      renderAdminScheduleModalRows();
+      openModal('admin-schedule-modal');
+    }
+
+    function renderAdminScheduleModalRows() {
+      const ctx = state.adminEditContext;
+      if (!ctx) return;
+      document.getElementById('adm-sched-body').innerHTML = ctx.dates.map(iso => {
+        const rec = ctx.draft[iso];
+        return `
+          <div class="rounded-2xl bg-white/5 border border-[var(--border-subtle)] p-3 flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-sm min-w-[100px]">${iso}</div>
+              <div class="flex flex-wrap gap-2">
+                ${[{ k: 'morning', l: 'Ранок', h: '09:00-13:00' }, { k: 'day', l: 'День', h: '13:00-17:00' }, { k: 'evening', l: 'Вечір', h: '17:00-21:00' }].map(s => {
+                  const val = rec[s.k] || '';
+                  const isOn = Boolean(val);
+                  return `
+                    <div class="flex flex-col gap-1">
+                      <button type="button" onclick="state.adminEditContext.draft['${iso}'].${s.k} = state.adminEditContext.draft['${iso}'].${s.k} ? '' : '${s.h}'; renderAdminScheduleModalRows();" class="px-3 py-1 rounded-xl text-xs font-bold border ${isOn ? 'bg-vice-lime text-vice-bg border-vice-lime' : 'bg-black/30 text-[var(--text-muted)] border-white/15'}">${s.l} ${isOn ? '✓' : '✕'}</button>
+                      ${isOn ? `<input type="text" value="${escapeHtml(val === '1' ? s.h : val)}" onchange="state.adminEditContext.draft['${iso}'].${s.k} = this.value.trim() || '${s.h}';" placeholder="${s.h}" class="w-24 text-[10px] text-center rounded-lg px-1 py-0.5 bg-black/40 border border-vice-lime/45 text-vice-lime font-bold outline-none" />` : ''}
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function saveAdminScheduleEdit() {
+      const ctx = state.adminEditContext;
+      if (!ctx) return;
+      const reason = document.getElementById('adm-sched-reason').value.trim() || 'Ручне коригування';
+      const nowIso = new Date().toISOString();
+      const entries = ctx.dates.map(iso => ({
+        animatorId: ctx.animatorId, name: ctx.name, email: ctx.email, date: iso,
+        ...ctx.draft[iso], locked: true, nextSubmitDate: calculateNextSubmitDate(14), updatedAt: nowIso
+      }));
+      await apiPost({ action: 'adminUpdateSchedule', actorEmail: state.user.email, animatorId: ctx.animatorId, email: ctx.email, reason, entries });
+      entries.forEach(rec => {
+        const i = state.schedules.findIndex(x => String(x.animatorId) === String(rec.animatorId) && x.date === rec.date);
+        if (i !== -1) state.schedules[i] = rec; else state.schedules.push(rec);
+      });
+      OfflineStore.saveSnapshot();
+      closeModal('admin-schedule-modal');
+      renderApp();
+      showToast('Зміни збережено!', 'success');
+    }
+
+    async function adminUnlockEntireSchedule() {
+      const ctx = state.adminEditContext;
+      if (!ctx) return;
+      const reason = document.getElementById('adm-sched-reason').value.trim() || 'Розблокування';
+      await apiPost({ action: 'adminUpdateSchedule', actorEmail: state.user.email, animatorId: ctx.animatorId, unlockAll: true, reason });
+      state.schedules.forEach(s => { if (String(s.animatorId) === String(ctx.animatorId)) s.locked = false; });
+      OfflineStore.saveSnapshot();
+      closeModal('admin-schedule-modal');
+      renderApp();
+      showToast('Графік розблоковано для повторної подачі!', 'success');
+    }
+
+    /* ================= КАБІНЕТ АНІМАТОРА (З ТОЧНИМ ЧАСОМ) ================= */
     function renderAnimatorCabinet() {
       const user = state.user;
       const dates = getPeriodDates(state.animatorPeriodDays);
@@ -1443,8 +1057,8 @@
               <p class="text-white/85 text-xs sm:text-sm mt-1">${escapeHtml(user.name)} • ${escapeHtml(user.district || 'Вінниця')}</p>
             </div>
             <div class="flex gap-2">
-              <button type="button" ${isLocked ? 'disabled' : ''} onclick="setAnimatorPeriod(7)" class="px-3.5 py-1.5 rounded-full text-xs font-bold ${state.animatorPeriodDays===7?'bg-vice-lime text-vice-bg':'bg-black/35 text-white'}">7 днів</button>
-              <button type="button" ${isLocked ? 'disabled' : ''} onclick="setAnimatorPeriod(14)" class="px-3.5 py-1.5 rounded-full text-xs font-bold ${state.animatorPeriodDays===14?'bg-vice-lime text-vice-bg':'bg-black/35 text-white'}">14 днів</button>
+              <button type="button" ${isLocked ? 'disabled' : ''} onclick="setAnimatorPeriod(7)" class="px-3.5 py-1.5 rounded-full text-xs font-bold ${state.animatorPeriodDays === 7 ? 'bg-vice-lime text-vice-bg' : 'bg-black/35 text-white'}">7 днів</button>
+              <button type="button" ${isLocked ? 'disabled' : ''} onclick="setAnimatorPeriod(14)" class="px-3.5 py-1.5 rounded-full text-xs font-bold ${state.animatorPeriodDays === 14 ? 'bg-vice-lime text-vice-bg' : 'bg-black/35 text-white'}">14 днів</button>
             </div>
           </section>
           ${!isLocked ? `
@@ -1483,23 +1097,11 @@
                             <span>${s.l}</span>
                             <span class="text-[10px] ${isOn ? 'text-vice-lime' : 'text-[var(--text-muted)]'}">${isOn ? 'Вільний ✓' : 'Зайнятий'}</span>
                           </button>
-                          ${isOn ? `
-                            <input
-                              type="text"
-                              value="${escapeHtml(hoursDisplay)}"
-                              ${isLocked ? 'disabled' : ''}
-                              onchange="updateDraftSlotHours('${d.iso}', '${s.k}', this.value)"
-                              placeholder="${s.h}"
-                              aria-label="Точний час ${s.l} ${d.shortDate}"
-                              class="text-[11px] text-center rounded-lg px-1.5 py-1 bg-black/40 border border-vice-lime/45 text-vice-lime font-bold outline-none focus:border-vice-lime disabled:opacity-75"
-                            />
-                          ` : ''}
-                        </div>
-                      `;
+                          ${isOn ? `<input type="text" value="${escapeHtml(hoursDisplay)}" ${isLocked ? 'disabled' : ''} onchange="updateDraftSlotHours('${d.iso}','${s.k}',this.value)" placeholder="${s.h}" class="text-[11px] text-center rounded-lg px-1.5 py-1 bg-black/40 border border-vice-lime/45 text-vice-lime font-bold outline-none" />` : ''}
+                        </div>`;
                     }).join('')}
                   </div>
-                </article>
-              `;
+                </article>`;
             }).join('')}
           </section>
         </div>`;
@@ -1510,13 +1112,10 @@
       state.draftSlots[iso][k] = state.draftSlots[iso][k] ? '' : h;
       renderApp();
     }
-    function updateDraftSlotHours(dateIso, slotKey, value) {
-      if (!state.draftSlots[dateIso]) return;
-      state.draftSlots[dateIso][slotKey] = value.trim() || '1';
-    }
+    function updateDraftSlotHours(iso, k, v) { if (state.draftSlots[iso]) state.draftSlots[iso][k] = v.trim() || '1'; }
     function quickFillDraft(mode) {
       getPeriodDates(state.animatorPeriodDays).forEach(d => {
-        state.draftSlots[d.iso] = mode === 'all' ? {morning:'09:00-13:00',day:'13:00-17:00',evening:'17:00-21:00'} : (mode === 'weekends' && d.isWeekend) ? {morning:'09:00-13:00',day:'13:00-17:00',evening:'17:00-21:00'} : {morning:'',day:'',evening:''};
+        state.draftSlots[d.iso] = mode === 'all' ? { morning: '09:00-13:00', day: '13:00-17:00', evening: '17:00-21:00' } : (mode === 'weekends' && d.isWeekend) ? { morning: '09:00-13:00', day: '13:00-17:00', evening: '17:00-21:00' } : { morning: '', day: '', evening: '' };
       });
       renderApp();
     }
@@ -1539,104 +1138,286 @@
       const tick = () => {
         const diff = new Date(el.dataset.target).getTime() - Date.now();
         if (diff <= 0) { el.textContent = 'ВІДКРИТО!'; return; }
-        const d = Math.floor(diff / 86400000), h = Math.floor((diff / 3600000) % 24), m = Math.floor((diff / 60000) % 60);
-        el.textContent = `Наступна подача через ${d} дн. ${h} год. ${m} хв.`;
+        el.textContent = `Наступна подача через ${Math.floor(diff / 86400000)} дн. ${Math.floor((diff / 3600000) % 24)} год. ${Math.floor((diff / 60000) % 60)} хв.`;
       };
       tick(); state.countdownTimerId = setInterval(tick, 60000);
     }
     function stopCountdownTimer() { if (state.countdownTimerId) { clearInterval(state.countdownTimerId); state.countdownTimerId = null; } }
 
-    function renderDispatcherDashboard() {
+    function renderAnimatorsKpiPage() {
+      return `<div class="neon-card p-6"><h2 class="font-poster text-xl mb-4">КОМАНДА (${state.staff.length})</h2><div class="flex flex-col gap-2">${state.staff.map(s => `<div class="p-3 rounded-xl bg-white/5 flex justify-between items-center"><span><strong>${escapeHtml(s.name)}</strong> (${escapeHtml(s.role)}) • ${escapeHtml(s.district || 'Вінниця')}</span><button type="button" onclick="openAdminScheduleModal('${s.id}')" class="btn-neon-outline !py-1 !px-3 !text-xs">✏️ Графік</button></div>`).join('')}</div></div>`;
+    }
+
+    /* ================= КАРТА & КАЛЕНДАР (ВІННИЦЯ + GOOGLE CALENDAR) ================= */
+    function renderMapCalendarPage() {
+      const filtered = state.orders
+        .filter(o => !state.mapFilterDate || o.date === state.mapFilterDate)
+        .sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
+
       return `
         <div class="flex flex-col gap-5">
-          <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="neon-card p-5"><div class="text-[11px] font-poster text-vice-sunset">ЗАМОВЛЕННЯ</div><div class="font-poster text-3xl mt-1">${state.orders.length}</div></div>
-            <div class="neon-card p-5"><div class="text-[11px] font-poster text-vice-lime">КОМАНДА</div><div class="font-poster text-3xl mt-1 text-vice-lime">${state.staff.length}</div></div>
-            <div class="neon-card p-5"><div class="text-[11px] font-poster text-vice-magenta">ГРАФІКИ</div><div class="font-poster text-3xl mt-1">${state.schedules.length}</div></div>
-            <div class="neon-card p-5"><div class="text-[11px] font-poster text-emerald-400">ЖУРНАЛ</div><div class="font-poster text-3xl mt-1 text-emerald-400">${state.logs.length}</div></div>
+          <section class="neon-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-poster text-vice-lime tracking-widest">ЛОГІСТИКА • ВІННИЦЯ</span>
+              <h1 class="font-poster text-xl sm:text-2xl">КАРТА МАРШРУТІВ & GOOGLE CALENDAR</h1>
+              <p class="text-xs text-[var(--text-muted)]">Точка старту: <strong>${OFFICE_ADDRESS}</strong></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="date" value="${escapeHtml(state.mapFilterDate)}" onchange="state.mapFilterDate=this.value; renderApp()" class="vice-input !w-auto !py-1.5 !text-xs" />
+              ${state.mapFilterDate ? `<button type="button" onclick="state.mapFilterDate=''; renderApp()" class="btn-neon-outline !py-1.5 !text-xs">Усі дати</button>` : ''}
+              <button type="button" onclick="syncCalendarAll()" class="cta-lime cta-lime-sm">
+                <span>Синхронізувати з Google Calendar</span>
+                <span class="cta-arrow">→</span>
+              </button>
+            </div>
           </section>
-          <section class="neon-card-subtle p-4 flex flex-wrap gap-2.5">
-            <button type="button" onclick="openOrderModal()" class="cta-lime cta-lime-sm"><span>+ Нове замовлення</span><span class="cta-arrow">→</span></button>
-            <button type="button" onclick="exportExcelToGoogleDrive()" class="cta-lime cta-lime-sm"><span>💾 Зберегти Excel на Google Диск</span><span class="cta-arrow">→</span></button>
-            <button type="button" onclick="openModal('add-staff-modal')" class="btn-neon-outline">+ Додати аніматора</button>
+
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 neon-card p-3">
+              <div id="vinnytsia-map"></div>
+            </div>
+
+            <div class="lg:col-span-4 neon-card p-4 flex flex-col gap-3 max-h-[540px] overflow-y-auto">
+              <div class="flex items-center justify-between">
+                <h2 class="font-poster text-base">📅 КАЛЕНДАР ВИЇЗДІВ (${filtered.length})</h2>
+                <button type="button" onclick="openOrderModal()" class="text-xs font-bold text-vice-lime hover:underline">+ Додати</button>
+              </div>
+              ${filtered.length === 0 ? `
+                <div class="text-xs text-[var(--text-muted)] text-center py-8">Немає запланованих виїздів на обрану дату. Натисніть «+ Додати», щоб створити подію в календарі.</div>
+              ` : filtered.map(o => `
+                <div class="rounded-2xl bg-white/5 border border-[var(--border-subtle)] p-3.5 flex flex-col gap-1.5 hover:border-vice-lime/60 transition cursor-pointer" onclick="focusOrderOnMap('${o.id}')">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-poster px-2 py-0.5 rounded-full ${o.type === 'Замісто' ? 'bg-vice-sunset/25 text-vice-amber' : 'bg-emerald-500/20 text-emerald-300'}">
+                      ${escapeHtml(o.type || 'Місто')}
+                    </span>
+                    <span class="text-[11px] font-bold text-vice-lime">${escapeHtml(o.date)} • ${escapeHtml(o.startTime)}</span>
+                  </div>
+                  <div class="text-sm font-bold">${escapeHtml(o.program)}</div>
+                  <div class="text-xs text-[var(--text-secondary)]">📍 ${escapeHtml(o.address)}</div>
+                  <div class="text-[10px] pt-1 border-t border-[var(--border-subtle)] ${o.calendarEventId ? 'text-emerald-400 font-bold' : 'text-[var(--text-muted)]'}">
+                    ${o.calendarEventId ? '📅 Синхронізовано з Google Calendar ✓' : '⏳ Очікує синхронізації з Calendar'}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
           </section>
         </div>`;
     }
-    function renderAnimatorsKpiPage() { return `<div class="neon-card p-6"><h2 class="font-poster text-xl">КОМАНДА (${state.staff.length})</h2><div class="mt-4 flex flex-col gap-2">${state.staff.map(s=>`<div class="p-3 rounded-xl bg-white/5 flex justify-between"><span><strong>${escapeHtml(s.name)}</strong> (${escapeHtml(s.role)})</span><span class="text-xs text-[var(--text-muted)]">${escapeHtml(s.email||'—')}</span></div>`).join('')}</div></div>`; }
-    function renderMapCalendarPage() { return `<div class="neon-card p-4"><div id="vinnytsia-map"></div></div>`; }
-    function initLeafletMap() { const c = document.getElementById('vinnytsia-map'); if (!c || typeof L === 'undefined') return; destroyLeafletMap(); state.leafletMap = L.map('vinnytsia-map').setView(OFFICE_COORDS, 12); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(state.leafletMap); L.marker(OFFICE_COORDS).addTo(state.leafletMap).bindPopup(OFFICE_ADDRESS); }
+
+    function initLeafletMap() {
+      const c = document.getElementById('vinnytsia-map');
+      if (!c || typeof L === 'undefined') return;
+      destroyLeafletMap();
+      const map = L.map('vinnytsia-map').setView(OFFICE_COORDS, 12);
+      state.leafletMap = map;
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
+      L.marker(OFFICE_COORDS).addTo(map).bindPopup(`<strong>🏰 Офіс «Резиденція Свята»</strong><br/>${OFFICE_ADDRESS}`);
+
+      const filtered = state.orders.filter(o => !state.mapFilterDate || o.date === state.mapFilterDate);
+      const bounds = [OFFICE_COORDS];
+      filtered.forEach(o => {
+        const lat = Number(o.lat) || OFFICE_COORDS[0];
+        const lng = Number(o.lng) || OFFICE_COORDS[1];
+        bounds.push([lat, lng]);
+        L.polyline([OFFICE_COORDS, [lat, lng]], { color: o.type === 'Замісто' ? '#F58220' : '#10B981', weight: 4 }).addTo(map);
+        L.marker([lat, lng]).addTo(map).bindPopup(`<strong>${escapeHtml(o.program)}</strong><br/>${escapeHtml(o.date)} о ${escapeHtml(o.startTime)}<br/>${escapeHtml(o.address)}`);
+      });
+      if (bounds.length > 1) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+    }
+    function focusOrderOnMap(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (o && state.leafletMap) state.leafletMap.setView([Number(o.lat) || OFFICE_COORDS[0], Number(o.lng) || OFFICE_COORDS[1]], 14, { animate: true });
+    }
     function destroyLeafletMap() { if (state.leafletMap) { state.leafletMap.remove(); state.leafletMap = null; } }
-    function renderLogsPage() { return `<div class="neon-card p-5"><h2 class="font-poster text-xl mb-3">ЖУРНАЛ ЗМІН</h2>${state.logs.map(l=>`<div class="p-3 mb-2 rounded-xl bg-white/5 text-xs"><strong>${escapeHtml(l.event)}</strong>: ${escapeHtml(l.change)} <span class="text-[var(--text-muted)]">(${escapeHtml(l.time)})</span></div>`).join('')}</div>`; }
+
+    async function syncCalendarAll() {
+      showToast('Синхронізація всіх замовлень із Google Calendar...', 'info');
+      const res = await apiPost({ action: 'syncCalendarAll', actorEmail: state.user.email });
+      if (res && res.ok) {
+        (res.synced || []).forEach(s => {
+          const ord = state.orders.find(o => o.id === s.orderId);
+          if (ord && s.eventId) ord.calendarEventId = s.eventId;
+        });
+        OfflineStore.saveSnapshot();
+        renderApp();
+        showToast(`✅ Google Calendar оновлено: ${res.syncedCount || 0} подій!`, 'success');
+      } else {
+        showToast(res?.message || 'Помилка синхронізації Calendar.', 'error');
+      }
+    }
+
+    function renderLogsPage() {
+      return `
+        <div class="neon-card p-6">
+          <h2 class="font-poster text-xl mb-4">📜 ЖУРНАЛ ЗМІН (${state.logs.length})</h2>
+          ${state.logs.length === 0 ? `<div class="text-xs text-[var(--text-muted)]">Записів ще немає.</div>` : `
+            <div class="flex flex-col gap-2">
+              ${state.logs.map(l => `
+                <div class="rounded-xl bg-white/5 border border-[var(--border-subtle)] p-3 text-xs flex flex-wrap justify-between gap-2">
+                  <div><strong class="text-vice-lime">${escapeHtml(l.event)}</strong>: ${escapeHtml(l.change)}</div>
+                  <div class="text-[var(--text-muted)]">${escapeHtml(l.author)} • ${escapeHtml(l.time)}</div>
+                </div>`).join('')}
+            </div>`}
+        </div>`;
+    }
 
     function renderSettingsPage() {
+      if (!isTrueOwner() || getEffectiveRole() !== 'Керівник') {
+        return `<div class="neon-card p-6 text-center text-sm">Доступно лише Керівнику (${OWNER_EMAIL}).</div>`;
+      }
       return `
-        <div class="flex flex-col gap-6 max-w-4xl mx-auto">
-          <section class="neon-card p-6">
-            <h1 class="font-poster text-2xl mb-4">НАЛАШТУВАННЯ API</h1>
-            <form onsubmit="saveApiSettings(event)" class="flex flex-col gap-4">
-              <div><label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Google Apps Script Web App URL</label><input id="cfg-api-url" type="url" value="${escapeHtml(state.settings.apiUrl)}" class="vice-input" /></div>
-              <div><label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Google OAuth 2.0 Client ID</label><input id="cfg-client-id" type="text" value="${escapeHtml(state.settings.googleClientId)}" class="vice-input" /></div>
-              <div class="flex flex-wrap gap-3">
-                <button type="submit" class="cta-lime cta-lime-sm"><span>Зберегти</span><span class="cta-arrow">→</span></button>
-                <button type="button" onclick="testApiConnection()" class="btn-neon-outline">📡 Ping</button>
-                <button type="button" onclick="syncAllData(true)" class="btn-neon-outline border-vice-lime/50 text-vice-lime">🔄 Синхронізація</button>
-              </div>
-            </form>
-          </section>
+        <div class="neon-card p-6 max-w-3xl mx-auto flex flex-col gap-4">
+          <h2 class="font-poster text-xl">⚙️ НАЛАШТУВАННЯ API</h2>
+          <form onsubmit="saveApiSettings(event)" class="flex flex-col gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Google Apps Script Web App URL</label>
+              <input id="cfg-api-url" type="url" value="${escapeHtml(state.settings.apiUrl)}" class="vice-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-[var(--text-secondary)] mb-1">Google OAuth 2.0 Client ID</label>
+              <input id="cfg-client-id" type="text" value="${escapeHtml(state.settings.googleClientId)}" class="vice-input" />
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button type="submit" class="cta-lime cta-lime-sm"><span>Зберегти</span><span class="cta-arrow">→</span></button>
+              <button type="button" onclick="syncAllData(true)" class="btn-neon-outline">🔄 Повна синхронізація</button>
+              <button type="button" onclick="exportExcelToGoogleDrive()" class="btn-neon-outline">💾 Експорт Excel на Диск</button>
+            </div>
+          </form>
         </div>`;
     }
-    function saveApiSettings(e) { e.preventDefault(); state.settings.apiUrl = document.getElementById('cfg-api-url').value.trim(); state.settings.googleClientId = document.getElementById('cfg-client-id').value.trim(); OfflineStore.saveSettings(); showToast('Збережено!', 'success'); renderApp(); }
-    async function testApiConnection() { const res = await apiGet('ping'); showToast(res && res.ok ? `✅ З'єднання успішне!` : 'Помилка ping', res && res.ok ? 'success' : 'error'); }
+
+    function saveApiSettings(e) {
+      e.preventDefault();
+      state.settings.apiUrl = document.getElementById('cfg-api-url').value.trim();
+      state.settings.googleClientId = document.getElementById('cfg-client-id').value.trim();
+      OfflineStore.saveSettings();
+      showToast('Налаштування збережено!', 'success');
+    }
+
+    async function exportExcelToGoogleDrive() {
+      if (!canAdminister()) return;
+      showToast('Формування Excel на Google Диск...', 'info');
+      const res = await apiPost({ action: 'exportExcelToDrive', actorEmail: state.user.email });
+      if (res && res.ok) {
+        state.driveExport = res;
+        OfflineStore.saveSnapshot();
+        showToast('✅ Excel збережено на Google Диск!', 'success');
+      } else {
+        showToast(res?.message || 'Помилка експорту Excel.', 'error');
+      }
+    }
 
     function openOrderModal() { openModal('order-modal'); }
-    function applyLocationPreset(k) { const p = LOCATION_PRESETS[k]; if (p) { document.getElementById('ord-address').value = p.address; document.getElementById('ord-type').value = p.type; document.getElementById('ord-drive').value = p.driveMin; } }
-    function updateSuggestedCallTime() {}
-    function refreshOrderPairCandidates() {}
-    async function submitOrderForm(e) { e.preventDefault(); closeModal('order-modal'); showToast('Замовлення збережено!', 'success'); }
-    async function deleteCurrentOrder() { closeModal('order-modal'); }
+    async function submitOrderForm(e) {
+      e.preventDefault();
+      const order = {
+        id: 'ord-' + Date.now().toString(36),
+        date: document.getElementById('ord-date').value,
+        startTime: document.getElementById('ord-start').value,
+        durationMin: 90,
+        program: document.getElementById('ord-program').value.trim(),
+        address: document.getElementById('ord-address').value.trim(),
+        type: document.getElementById('ord-type').value,
+        driveMin: 20,
+        lat: OFFICE_COORDS[0],
+        lng: OFFICE_COORDS[1],
+        pairIds: [],
+        transport: 'Авто агенції',
+        driver: '',
+        manualCallTime: '',
+        note: '',
+        calendarEventId: ''
+      };
+      await apiPost({ action: 'saveOrder', actorEmail: state.user.email, order, syncCalendar: true });
+      state.orders.push(order);
+      OfflineStore.saveSnapshot();
+      document.getElementById('order-form').reset();
+      closeModal('order-modal');
+      renderApp();
+      showToast('Замовлення збережено!', 'success');
+    }
+
     async function submitAddStaffForm(e) {
       e.preventDefault();
-      const member = { id: 'stf-' + Date.now().toString(36), name: document.getElementById('new-stf-name').value.trim(), email: document.getElementById('new-stf-email').value.trim().toLowerCase(), phone: document.getElementById('new-stf-phone').value.trim(), role: document.getElementById('new-stf-role').value, access: 'active', district: document.getElementById('new-stf-district').value.trim(), submitStatus: 'Не подано' };
+      const member = {
+        id: 'stf-' + Date.now().toString(36),
+        name: document.getElementById('new-stf-name').value.trim(),
+        email: document.getElementById('new-stf-email').value.trim().toLowerCase(),
+        phone: document.getElementById('new-stf-phone').value.trim(),
+        role: document.getElementById('new-stf-role').value,
+        access: 'active',
+        district: document.getElementById('new-stf-district').value.trim() || 'Вінниця',
+        submitStatus: 'Не подано'
+      };
       state.staff.push(member);
       if (member.email) await apiPost({ action: 'registerAnimator', ...member });
-      OfflineStore.saveSnapshot(); closeModal('add-staff-modal'); renderApp(); showToast('Додано!', 'success');
+      OfflineStore.saveSnapshot();
+      document.getElementById('add-staff-form').reset();
+      closeModal('add-staff-modal');
+      renderApp();
+      showToast(`Співробітника ${member.name} додано!`, 'success');
     }
-    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
-    function showToast(msg, type = 'info') {
+
+    function openModal(id) { const el = document.getElementById(id); if (el) el.classList.remove('hidden'); }
+    function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); }
+
+    function showToast(message, type = 'info') {
       const root = document.getElementById('toast-root');
       if (!root) return;
+      const styles = {
+        success: 'bg-[#130921]/95 border-vice-lime text-white',
+        error: 'bg-[#2A0918]/95 border-rose-500 text-rose-100',
+        warning: 'bg-[#281608]/95 border-vice-sunset text-amber-100',
+        info: 'bg-[#1A0B2E]/95 border-vice-magenta text-purple-100'
+      };
       const div = document.createElement('div');
-      div.className = 'toast-item rounded-2xl border-2 border-vice-lime bg-[#130921]/95 px-4 py-3 text-xs font-semibold text-white shadow-2xl';
-      div.textContent = msg;
+      div.className = `toast-item rounded-2xl border-2 px-4 py-3 text-xs font-semibold shadow-2xl backdrop-blur-xl ${styles[type] || styles.info}`;
+      div.textContent = message;
       root.appendChild(div);
       setTimeout(() => div.remove(), 4000);
     }
+
     function toggleTheme() {
-      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', next);
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
       localStorage.setItem('rs_portal_theme', next);
     }
 
-    async function bootstrapPortal() {
-      document.getElementById('hero-logo-slot').innerHTML = getFullLogoSVG();
-      document.getElementById('topbar-logo-slot').innerHTML = getCompactLogoSVG();
+    function bootstrapPortal() {
+      const savedTheme = localStorage.getItem('rs_portal_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      const heroSlot = document.getElementById('hero-logo-slot');
+      if (heroSlot) heroSlot.innerHTML = getFullLogoSVG();
+      const topSlot = document.getElementById('topbar-logo-slot');
+      if (topSlot) topSlot.innerHTML = getCompactLogoSVG();
+
       state.settings = OfflineStore.loadSettingsSync();
-      const snapshot = OfflineStore.loadSnapshotSync() || buildInitialLocalSeed();
-      state.staff = snapshot.staff || [];
-      state.schedules = snapshot.schedules || [];
-      state.orders = snapshot.orders || [];
-      state.logs = snapshot.logs || [];
-      state.lastSync = snapshot.lastSync || new Date().toISOString();
+      const snap = OfflineStore.loadSnapshotSync();
+      if (snap) {
+        state.staff = (Array.isArray(snap.staff) ? snap.staff : []).map(s => ({
+          ...s,
+          email: String(s.email || '').trim().toLowerCase(),
+          role: normalizeRole(s.role, s.email)
+        }));
+        state.schedules = Array.isArray(snap.schedules) ? snap.schedules : [];
+        state.orders = Array.isArray(snap.orders) ? snap.orders : [];
+        state.logs = Array.isArray(snap.logs) ? snap.logs : [];
+        state.driveExport = snap.driveExport || null;
+        state.lastSync = snap.lastSync || null;
+      }
       ensureOwnerInStaff();
+
       document.getElementById('btn-owner-direct-login').addEventListener('click', ownerDirectLogin);
       document.getElementById('onboarding-form').addEventListener('submit', submitOnboarding);
       document.getElementById('order-form').addEventListener('submit', submitOrderForm);
       document.getElementById('add-staff-form').addEventListener('submit', submitAddStaffForm);
+
       const savedSession = OfflineStore.loadSessionSync();
       if (savedSession) completeSignIn(savedSession);
-      else { updateSyncBadge(); initGoogleSignIn(); }
+      else initGoogleSignIn();
     }
+
     document.addEventListener('DOMContentLoaded', bootstrapPortal);
   </script>
 </body>
