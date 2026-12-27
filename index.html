@@ -1420,6 +1420,377 @@ return { ...DEFAULT_SETTINGS, ...p, apiUrl: p.apiUrl || DEFAULT_SETTINGS.apiUrl,
     }
 
     document.addEventListener('DOMContentLoaded', bootstrapPortal);
+    /**
+ * ГОТОВИЙ МОДУЛЬ «АНІМАТОРИ ТА KPI» (РІВЕНЬ Б)
+ * Для порталу «Резиденція Свята» (Вінниця)
+ *
+ * ЯК ВСТАВИТИ У СВІЙ index.html:
+ * 1. Знайди у своєму index.html існуючу функцію `renderStaffKpiTab` (або блок рендеру вкладки 'staff' / 'kpi').
+ * 2. Заміни її на код нижче (або встав весь цей код у тег <script> перед закриваючим </body> і виклич `renderStaffKpiTab()`).
+ */
+
+window.kpiPeriod = window.kpiPeriod || '14d'; // '14d' | 'month' | 'all'
+window.kpiSortBy = window.kpiSortBy || 'avail'; // 'avail' | 'exits' | 'coverage'
+window.kpiExpandedId = window.kpiExpandedId || null;
+
+function kpiIsSlotFree(val) {
+  const s = String(val || '').trim();
+  return s !== '' && s !== '—' && s !== '-' && s.toLowerCase() !== 'false' && s.toLowerCase() !== 'ні';
+}
+
+function kpiIsWeekend(isoDate) {
+  if (!isoDate) return false;
+  const d = new Date(isoDate + 'T12:00:00');
+  const day = d.getDay();
+  return day === 0 || day === 6; // Нд або Сб
+}
+
+function kpiGetShiftKey(startTime) {
+  const h = parseInt(String(startTime || '12:00').split(':')[0], 10) || 12;
+  if (h < 13) return 'morning';
+  if (h < 17) return 'day';
+  return 'evening';
+}
+
+function kpiFilterByPeriod(items, period) {
+  if (period === 'all') return items;
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const diffDaysLimit = period === 'month' ? 30 : 14;
+  return items.filter(item => {
+    if (!item.date) return false;
+    const d = new Date(String(item.date).slice(0, 10) + 'T12:00:00');
+    const diffDays = Math.abs((d - now) / (1000 * 60 * 60 * 24));
+    return diffDays <= diffDaysLimit;
+  });
+}
+
+function computeAnimatorKpi(member, allSchedules, allOrders, allLogs, period) {
+  const mId = String(member.id || '');
+  const mEmail = String(member.email || '').trim().toLowerCase();
+  const mName = String(member.name || '').trim().toLowerCase();
+
+  // Графіки саме цього аніматора
+  const memberSchedRaw = (allSchedules || []).filter(sc => {
+    const scEmail = String(sc.email || '').trim().toLowerCase();
+    const scName = String(sc.name || '').trim().toLowerCase();
+    return (mId && String(sc.animatorId || '') === mId) ||
+           (mEmail && scEmail === mEmail) ||
+           (mName && scName === mName);
+  });
+
+  const schedules = kpiFilterByPeriod(memberSchedRaw, period);
+  const orders = kpiFilterByPeriod(allOrders || [], period);
+
+  let freeMorning = 0, freeDay = 0, freeEvening = 0;
+  let freeWeekdaySlots = 0, freeWeekendSlots = 0;
+  let totalPossibleSlots = schedules.length * 3;
+  let isLocked = false;
+
+  const schedByDate = {};
+  schedules.forEach(sc => {
+    const dateKey = String(sc.date || '').slice(0, 10);
+    schedByDate[dateKey] = sc;
+    if (sc.locked) isLocked = true;
+
+    const mFree = kpiIsSlotFree(sc.morning);
+    const dFree = kpiIsSlotFree(sc.day);
+    const eFree = kpiIsSlotFree(sc.evening);
+
+    if (mFree) freeMorning++;
+    if (dFree) freeDay++;
+    if (eFree) freeEvening++;
+
+    const countFree = (mFree ? 1 : 0) + (dFree ? 1 : 0) + (eFree ? 1 : 0);
+    if (kpiIsWeekend(dateKey)) freeWeekendSlots += countFree;
+    else freeWeekdaySlots += countFree;
+  });
+
+  const totalFreeSlots = freeMorning + freeDay + freeEvening;
+  const minDenominator = period === '14d' ? Math.max(totalPossibleSlots, 42) : (totalPossibleSlots || 1);
+  const availPct = Math.min(100, Math.round((totalFreeSlots / minDenominator) * 100));
+
+  // Аналіз замовлень: фактичні виходи та вільний резерв
+  const workedOrders = [];
+  const missedFreeOrders = [];
+  let cityExits = 0;
+  let outsideExits = 0;
+
+  orders.forEach(o => {
+    const pairArr = Array.isArray(o.pairIds) ? o.pairIds.map(String) : [];
+    const assigned = pairArr.includes(mId) || (mName && pairArr.some(p => p.toLowerCase() === mName));
+
+    const dateKey = String(o.date || '').slice(0, 10);
+    const sc = schedByDate[dateKey];
+    const shiftKey = kpiGetShiftKey(o.startTime);
+    const wasFreeForOrder = sc ? kpiIsSlotFree(sc[shiftKey]) : false;
+
+    if (assigned) {
+      workedOrders.push(o);
+      if (String(o.type || 'Місто').toLowerCase().includes('заміс')) outsideExits++;
+      else cityExits++;
+    } else if (wasFreeForOrder) {
+      missedFreeOrders.push(o);
+    }
+  });
+
+  const couldWorkCount = workedOrders.length + missedFreeOrders.length;
+  const coveragePct = orders.length > 0 ? Math.round((couldWorkCount / orders.length) * 100) : 0;
+  const utilizationPct = couldWorkCount > 0 ? Math.round((workedOrders.length / couldWorkCount) * 100) : 0;
+
+  // Ручні правки з Logs
+  const manualEdits = (allLogs || []).filter(lg => {
+    const txt = String(lg.change || '') + ' ' + String(lg.event || '');
+    return lg.type === 'schedule_admin' && (txt.includes(mId) || (mName && txt.toLowerCase().includes(mName)));
+  }).length;
+
+  return {
+    member,
+    daysSubmitted: schedules.length,
+    isLocked,
+    freeMorning,
+    freeDay,
+    freeEvening,
+    freeWeekdaySlots,
+    freeWeekendSlots,
+    totalFreeSlots,
+    totalPossibleSlots: minDenominator,
+    availPct,
+    workedOrders,
+    missedFreeOrders,
+    cityExits,
+    outsideExits,
+    couldWorkCount,
+    totalOrdersInPeriod: orders.length,
+    coveragePct,
+    utilizationPct,
+    manualEdits
+  };
+}
+
+function renderStaffKpiTab(containerId) {
+  const host = document.getElementById(containerId || 'tab-staff') ||
+               document.getElementById('staff-kpi-container') ||
+               document.querySelector('[data-tab-panel="staff"]') ||
+               document.getElementById('app-main');
+
+  if (!host || typeof state === 'undefined') return;
+
+  const staffList = Array.isArray(state.staff) ? state.staff : [];
+  const metrics = staffList.map(m =>
+    computeAnimatorKpi(m, state.schedules || [], state.orders || [], state.logs || [], window.kpiPeriod)
+  );
+
+  // Сортування
+  metrics.sort((a, b) => {
+    if (window.kpiSortBy === 'exits') return b.workedOrders.length - a.workedOrders.length;
+    if (window.kpiSortBy === 'coverage') return b.coveragePct - a.coveragePct;
+    return b.availPct - a.availPct;
+  });
+
+  // Зведені цифри по команді
+  const avgAvail = metrics.length ? Math.round(metrics.reduce((s, x) => s + x.availPct, 0) / metrics.length) : 0;
+  const totalExits = metrics.reduce((s, x) => s + x.workedOrders.length, 0);
+  const totalFreeAll = metrics.reduce((s, x) => s + x.totalFreeSlots, 0);
+  const submittedCount = metrics.filter(x => x.daysSubmitted > 0).length;
+
+  const periodBtn = (val, label) => {
+    const active = window.kpiPeriod === val;
+    return `<button onclick="window.kpiPeriod='${val}'; renderStaffKpiTab('${containerId || ''}')"
+      class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${active ? 'bg-[#D9FF43] text-black' : 'bg-white/5 text-white/70 hover:bg-white/10'}">${label}</button>`;
+  };
+
+  const sortBtn = (val, label) => {
+    const active = window.kpiSortBy === val;
+    return `<button onclick="window.kpiSortBy='${val}'; renderStaffKpiTab('${containerId || ''}')"
+      class="px-3 py-1.5 rounded-full text-xs font-semibold transition ${active ? 'bg-[#E6007E] text-white' : 'bg-white/5 text-white/60 hover:bg-white/10'}">${label}</button>`;
+  };
+
+  const cardsHtml = metrics.map(k => {
+    const isExpanded = window.kpiExpandedId === k.member.id;
+    const barColor = k.availPct >= 60 ? '#D9FF43' : (k.availPct >= 30 ? '#FF9E2C' : '#E6007E');
+    const statusBadge = k.isLocked
+      ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🔒 Зафіксовано</span>`
+      : (k.daysSubmitted > 0
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">Подано (${k.daysSubmitted} дн.)</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">Не подано</span>`);
+
+    const workedListHtml = k.workedOrders.length
+      ? k.workedOrders.map(o => `<div class="flex items-center justify-between text-xs py-1.5 border-b border-white/5 last:border-0">
+          <span class="text-white/90"><b>${o.date || ''} ${o.startTime || ''}</b> • ${o.program || 'Свято'}</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${String(o.type || '').toLowerCase().includes('заміс') ? 'bg-orange-500/20 text-orange-300' : 'bg-emerald-500/20 text-emerald-300'}">${o.type || 'Місто'}</span>
+        </div>`).join('')
+      : `<div class="text-xs text-white/40 py-2">Поки що немає призначених виходів за цей період.</div>`;
+
+    const missedListHtml = k.missedFreeOrders.length
+      ? k.missedFreeOrders.map(o => `<div class="flex items-center justify-between text-xs py-1.5 border-b border-white/5 last:border-0">
+          <span class="text-white/80"><b>${o.date || ''} ${o.startTime || ''}</b> • ${o.program || 'Свято'}</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300">Був вільний</span>
+        </div>`).join('')
+      : `<div class="text-xs text-white/40 py-2">Немає пропущених свят у вільні вікна.</div>`;
+
+    return `
+      <div class="rounded-3xl p-5 bg-[#130921]/90 border border-[#E6007E]/30 hover:border-[#E6007E]/70 transition shadow-xl backdrop-blur-xl">
+        <!-- Шапка картки -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-lg font-extrabold text-white tracking-tight">${k.member.name || 'Аніматор'}</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/30">${k.member.role || 'Аніматор'}</span>
+              ${statusBadge}
+            </div>
+            <div class="text-xs text-white/55 mt-1">📍 ${k.member.district || 'Вінниця'} • ${k.member.email || '—'}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="window.kpiExpandedId = '${isExpanded ? '' : k.member.id}'; renderStaffKpiTab('${containerId || ''}')"
+              class="px-4 py-2 rounded-full text-xs font-extrabold transition ${isExpanded ? 'bg-[#D9FF43] text-black' : 'bg-white/10 text-white hover:bg-white/20'}">
+              ${isExpanded ? '▲ Згорнути деталі' : '📊 Детальна карта'}
+            </button>
+            ${typeof openAdminScheduleModal === 'function'
+              ? `<button onclick="openAdminScheduleModal('${k.member.id}')" class="px-4 py-2 rounded-full text-xs font-bold bg-[#E6007E]/25 text-pink-200 border border-[#E6007E]/50 hover:bg-[#E6007E]/40 transition">✏️ Графік</button>`
+              : ''}
+          </div>
+        </div>
+
+        <!-- Прогрес-бар доступності -->
+        <div class="mb-4">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="text-white/70 font-semibold">Доступність (вільні слоти Р+Д+В)</span>
+            <span class="font-extrabold" style="color:${barColor}">${k.availPct}% (${k.totalFreeSlots} / ${k.totalPossibleSlots})</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500" style="width:${k.availPct}%; background:${barColor};"></div>
+          </div>
+        </div>
+
+        <!-- Ключові KPI-плитки -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="rounded-2xl p-3 bg-white/5 border border-white/5">
+            <div class="text-[10px] uppercase tracking-wider text-white/50 font-bold">Могла вийти</div>
+            <div class="text-lg font-black text-white mt-0.5">${k.couldWorkCount} <span class="text-xs font-semibold text-white/50">/ ${k.totalOrdersInPeriod}</span></div>
+            <div class="text-[11px] text-[#D9FF43] font-bold">Покриття: ${k.coveragePct}%</div>
+          </div>
+          <div class="rounded-2xl p-3 bg-white/5 border border-white/5">
+            <div class="text-[10px] uppercase tracking-wider text-white/50 font-bold">Фактичні виходи</div>
+            <div class="text-lg font-black text-white mt-0.5">${k.workedOrders.length}</div>
+            <div class="text-[11px] text-white/60">Місто: ${k.cityExits} • Замісто: ${k.outsideExits}</div>
+          </div>
+          <div class="rounded-2xl p-3 bg-white/5 border border-white/5">
+            <div class="text-[10px] uppercase tracking-wider text-white/50 font-bold">КПД виходів</div>
+            <div class="text-lg font-black text-[#FF9E2C] mt-0.5">${k.utilizationPct}%</div>
+            <div class="text-[11px] text-white/60">з доступних свят</div>
+          </div>
+          <div class="rounded-2xl p-3 bg-white/5 border border-white/5">
+            <div class="text-[10px] uppercase tracking-wider text-white/50 font-bold">Правки адміна</div>
+            <div class="text-lg font-black text-white mt-0.5">${k.manualEdits}</div>
+            <div class="text-[11px] text-white/60">за журналом змін</div>
+          </div>
+        </div>
+
+        <!-- РІВЕНЬ Б: Детальна розбивка -->
+        ${isExpanded ? `
+          <div class="mt-5 pt-5 border-t border-white/10 space-y-4">
+            <!-- Розбивка слотів: Р/Д/В + Будні/Вихідні -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-2xl p-4 bg-black/30 border border-white/10">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-[#D9FF43] mb-3">Розбивка вільних слотів</div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="rounded-xl p-2.5 bg-white/5">
+                    <div class="text-[10px] text-white/50 font-bold">РАНОК</div>
+                    <div class="text-xl font-black text-white mt-0.5">${k.freeMorning}</div>
+                  </div>
+                  <div class="rounded-xl p-2.5 bg-white/5">
+                    <div class="text-[10px] text-white/50 font-bold">ДЕНЬ</div>
+                    <div class="text-xl font-black text-white mt-0.5">${k.freeDay}</div>
+                  </div>
+                  <div class="rounded-xl p-2.5 bg-white/5">
+                    <div class="text-[10px] text-white/50 font-bold">ВЕЧІР</div>
+                    <div class="text-xl font-black text-white mt-0.5">${k.freeEvening}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-2xl p-4 bg-black/30 border border-white/10">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-[#FF9E2C] mb-3">Будні vs Вихідні (Сб–Нд)</div>
+                <div class="grid grid-cols-2 gap-2 text-center">
+                  <div class="rounded-xl p-2.5 bg-white/5">
+                    <div class="text-[10px] text-white/50 font-bold">БУДНІ (ПН–ПТ)</div>
+                    <div class="text-xl font-black text-white mt-0.5">${k.freeWeekdaySlots} <span class="text-xs font-normal text-white/50">слотів</span></div>
+                  </div>
+                  <div class="rounded-xl p-2.5 bg-[#E6007E]/15 border border-[#E6007E]/30">
+                    <div class="text-[10px] text-pink-200 font-bold">ВИХІДНІ (СБ–НД)</div>
+                    <div class="text-xl font-black text-white mt-0.5">${k.freeWeekendSlots} <span class="text-xs font-normal text-pink-200/70">слотів</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Списки замовлень: Вийшов / Вільний резерв -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-2xl p-4 bg-black/30 border border-emerald-500/20">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-2">✓ Фактичні виходи (${k.workedOrders.length})</div>
+                ${workedListHtml}
+              </div>
+              <div class="rounded-2xl p-4 bg-black/30 border border-sky-500/20">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300 mb-2">⏳ Була вільна, не поставили (${k.missedFreeOrders.length})</div>
+                ${missedListHtml}
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+
+  host.innerHTML = `
+    <div class="space-y-5">
+      <!-- Загальний блок фільтрів та зведених KPI -->
+      <div class="rounded-3xl p-5 bg-[#130921]/90 border border-[#F58220]/30 backdrop-blur-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-xl font-black uppercase tracking-tight text-white">Аніматори та KPI (${metrics.length})</h2>
+            <p class="text-xs text-white/60 mt-0.5">Рівень Б: детальна аналітика доступності, покриття замовлень та фактичних виходів</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 bg-black/40 p-1 rounded-full border border-white/10">
+              ${periodBtn('14d', '14 днів')}
+              ${periodBtn('month', 'Місяць')}
+              ${periodBtn('all', 'Увесь час')}
+            </div>
+            <div class="flex items-center gap-1 bg-black/40 p-1 rounded-full border border-white/10">
+              ${sortBtn('avail', '% вільності')}
+              ${sortBtn('exits', 'Виходи')}
+              ${sortBtn('coverage', 'Покриття')}
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="rounded-2xl p-4 bg-gradient-to-br from-[#6B21A8]/30 to-[#E6007E]/15 border border-white/10">
+            <div class="text-[11px] uppercase tracking-wider text-white/60 font-bold">Середня доступність</div>
+            <div class="text-3xl font-black text-[#D9FF43] mt-1">${avgAvail}%</div>
+          </div>
+          <div class="rounded-2xl p-4 bg-white/5 border border-white/10">
+            <div class="text-[11px] uppercase tracking-wider text-white/60 font-bold">Подали графік</div>
+            <div class="text-3xl font-black text-white mt-1">${submittedCount} <span class="text-base text-white/50">/ ${metrics.length}</span></div>
+          </div>
+          <div class="rounded-2xl p-4 bg-white/5 border border-white/10">
+            <div class="text-[11px] uppercase tracking-wider text-white/60 font-bold">Всього вільних слотів</div>
+            <div class="text-3xl font-black text-[#FF9E2C] mt-1">${totalFreeAll}</div>
+          </div>
+          <div class="rounded-2xl p-4 bg-white/5 border border-white/10">
+            <div class="text-[11px] uppercase tracking-wider text-white/60 font-bold">Всього виходів команди</div>
+            <div class="text-3xl font-black text-emerald-300 mt-1">${totalExits}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Картки аніматорів -->
+      <div class="space-y-4">
+        ${cardsHtml || `<div class="rounded-3xl p-8 text-center text-white/50 bg-[#130921]/80 border border-white/10">Команда порожня.</div>`}
+      </div>
+    </div>
+  `;
+}
   </script>
 </body>
 </html>
