@@ -1147,8 +1147,11 @@ return { ...DEFAULT_SETTINGS, ...p, apiUrl: p.apiUrl || DEFAULT_SETTINGS.apiUrl,
     function stopCountdownTimer() { if (state.countdownTimerId) { clearInterval(state.countdownTimerId); state.countdownTimerId = null; } }
 
     function renderAnimatorsKpiPage() {
-      return `<div class="neon-card p-6"><h2 class="font-poster text-xl mb-4">КОМАНДА (${state.staff.length})</h2><div class="flex flex-col gap-2">${state.staff.map(s => `<div class="p-3 rounded-xl bg-white/5 flex justify-between items-center"><span><strong>${escapeHtml(s.name)}</strong> (${escapeHtml(s.role)}) • ${escapeHtml(s.district || 'Вінниця')}</span><button type="button" onclick="openAdminScheduleModal('${s.id}')" class="btn-neon-outline !py-1 !px-3 !text-xs">✏️ Графік</button></div>`).join('')}</div></div>`;
-    }
+  setTimeout(() => {
+    if (typeof renderStaffKpiTab === 'function') renderStaffKpiTab('staff-kpi-host');
+  }, 0);
+  return `<div id="staff-kpi-host" class="w-full"></div>`;
+}
 
     function renderMapCalendarPage() {
       const filtered = state.orders
