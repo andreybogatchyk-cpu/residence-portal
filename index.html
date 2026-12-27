@@ -485,7 +485,7 @@
     const SESSION_KEY = 'rs_portal_session_v3';
 
     const DEFAULT_SETTINGS = {
-      apiUrl: 'https://script.google.com/macros/s/AKfycbxMcuFvKybl1cbr3nEwd16tlplm79dcxq-QAJkXRCXy9rhK1A2yKiGwlfWF4LKdLQ65/exec',
+      apiUrl: 'https://script.google.com/macros/s/AKfycbwSc-mxOOH-kKe7X-MtCcO3YmusmF7GrcHRJc-ngTS9o7lbftbxR2YSPmwUwUOsA1za/exec',
       googleClientId: '866500720710-s2e8efd8anqfbs55183kb1u05f55nkgi.apps.googleusercontent.com',
       calendarId: 'primary',
       schedulePeriodDays: 14,
@@ -571,8 +571,7 @@
       loadSettingsSync() {
         try {
           const p = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-          return { ...DEFAULT_SETTINGS, ...p, apiUrl: p.apiUrl || DEFAULT_SETTINGS.apiUrl, googleClientId: p.googleClientId || DEFAULT_SETTINGS.googleClientId };
-        } catch (e) { return { ...DEFAULT_SETTINGS }; }
+return { ...DEFAULT_SETTINGS, ...p, apiUrl: p.apiUrl || DEFAULT_SETTINGS.apiUrl, googleClientId: p.googleClientId || DEFAULT_SETTINGS.googleClientId };        } catch (e) { return { ...DEFAULT_SETTINGS }; }
       },
       saveSession(u) { if (u) localStorage.setItem(SESSION_KEY, JSON.stringify(u)); else localStorage.removeItem(SESSION_KEY); },
       loadSessionSync() { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { return null; } }
