@@ -733,11 +733,16 @@
         district: document.getElementById('onb-district').value,
         submitStatus: 'Не подано'
       };
-      await apiPost({ action: 'registerAnimator', ...newUser });
+      const res = await apiPost({ action: 'registerAnimator', ...newUser });
+      if (!res || !res.ok) {
+        showToast('Не вдалося зберегти профіль у Google Таблицю: ' + (res?.message || 'помилка мережі'), 'error');
+        return;
+      }
       state.staff.push(newUser);
       OfflineStore.saveSnapshot();
       closeModal('onboarding-modal');
       completeSignIn(newUser);
+      showToast('Профіль успішно збережено в Google Таблицю!', 'success');
     }
 
     function ownerDirectLogin() { ensureOwnerInStaff(); completeSignIn(state.staff.find(s => String(s.email).toLowerCase() === OWNER_EMAIL)); }
@@ -1120,11 +1125,15 @@
         animatorId: state.user.id, name: state.user.name, email: state.user.email, date: d.iso,
         ...(state.draftSlots[d.iso] || {}), locked: true, nextSubmitDate: calculateNextSubmitDate(state.animatorPeriodDays), updatedAt: new Date().toISOString()
       }));
-      await apiPost({ action: 'saveSchedule', animatorId: state.user.id, name: state.user.name, email: state.user.email, entries });
+      const res = await apiPost({ action: 'saveSchedule', animatorId: state.user.id, name: state.user.name, email: state.user.email, entries });
+      if (!res || !res.ok) {
+        showToast('Помилка відправки графіка в Google Таблицю: ' + (res?.message || 'помилка мережі'), 'error');
+        return;
+      }
       entries.forEach(rec => { const i = state.schedules.findIndex(x => x.animatorId === rec.animatorId && x.date === rec.date); if (i !== -1) state.schedules[i] = rec; else state.schedules.push(rec); });
       OfflineStore.saveSnapshot();
       renderApp();
-      showToast('Графік зафіксовано!', 'success');
+      showToast('Графік зафіксовано та записано в Google Таблицю!', 'success');
     }
     function startCountdownTimerIfLocked() {
       const el = document.getElementById('next-submit-countdown');
